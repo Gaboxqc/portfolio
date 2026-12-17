@@ -1,5 +1,11 @@
 {
   "rewrites": [
+    { "source": "/vendor",
+      "destination": "https://vendor-kf2h.onrender.com/"
+    },
+    { "source": "/vendor/:path*",
+      "destination": "https://vendor-kf2h.onrender.com/:path*"
+    },
     {
       "source": "/gameradar",
       "destination": "https://gameradar-wine.vercel.app/"
@@ -23,7 +29,7 @@
   ],
   "headers": [
     {
-      "source": "/((?!gameradar|statpitch).*)",
+      "source": "/((?!gameradar|statpitch|vendor).*)",
       "headers": [
         {
           "key": "Content-Security-Policy-Report-Only",
