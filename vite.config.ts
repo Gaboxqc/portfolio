@@ -35,5 +35,8 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
+    // adminApi.ts parses this at import time; CI has no .env, so the tests
+    // get a fixed placeholder origin instead of crashing on `new URL(undefined)`.
+    env: { VITE_API_URL: 'http://localhost:8000/portfolio' },
   },
 })
