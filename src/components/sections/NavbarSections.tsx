@@ -1,10 +1,55 @@
-import { useRef, useEffect, useState } from 'react'
-import { NavLink, useLocation } from 'react-router'
+import { useRef, useEffect, useState, type MouseEvent } from 'react'
+import { Link, useLocation } from 'react-router'
 import { motion } from 'framer-motion'
 import useLanguage from '../../hooks/useLanguage'
 
 interface NavbarSectionsProps {
   pill?: boolean
+}
+
+// Each tab points at a section of the home page. Projects and Learning also
+// stay active on their own pages, so the indicator always shows where you are.
+const links = [
+  { key: 'home', section: 'top', page: '/' },
+  { key: 'projects', section: 'work', page: '/projects' },
+  { key: 'how', section: 'how', page: null },
+  { key: 'learning', section: 'learning', page: '/courses' },
+  { key: 'contact', section: 'contact', page: null },
+] as const
+
+type SectionKey = (typeof links)[number]['key']
+
+/** The last home section whose top has passed 40% of the viewport. */
+const useActiveSection = (enabled: boolean): SectionKey => {
+  const [active, setActive] = useState<SectionKey>('home')
+
+  useEffect(() => {
+    if (!enabled) return
+    let frame = 0
+    const measure = () => {
+      frame = 0
+      const line = window.innerHeight * 0.4
+      let current: SectionKey = 'home'
+      for (const link of links) {
+        const el = document.getElementById(link.section)
+        if (el && el.getBoundingClientRect().top <= line) current = link.key
+      }
+      setActive(current)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(measure)
+    }
+    measure()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [enabled])
+
+  return active
 }
 
 const NavbarSections = ({ pill = false }: NavbarSectionsProps) => {
@@ -14,44 +59,73 @@ const NavbarSections = ({ pill = false }: NavbarSectionsProps) => {
   const [indicator, setIndicator] = useState({ left: 0, width: 0 })
   const [hasMeasured, setHasMeasured] = useState(false)
 
-  const links = [
-    { name: translate('navbar.home'), path: '/' },
-    { name: translate('navbar.courses'), path: '/courses' },
-    { name: translate('navbar.projects'), path: '/projects' },
-  ]
+  const onHome = pathname === '/'
+  const spied = useActiveSection(onHome)
+  const active: SectionKey | null = onHome
+    ? spied
+    : (links.find((link) => link.page === pathname)?.key ?? null)
 
   useEffect(() => {
-    const activeEl = navRef.current?.querySelector<HTMLElement>('[data-active="true"]')
-    if (!activeEl) return
-    setIndicator({ left: activeEl.offsetLeft, width: activeEl.offsetWidth })
-    setHasMeasured(true)
-  }, [pathname, locale])
+    const nav = navRef.current
+    if (!nav) return
+    const measure = () => {
+      const activeEl = nav.querySelector<HTMLElement>('[aria-current="true"]')
+      if (!activeEl) {
+        setHasMeasured(false)
+        return
+      }
+      setIndicator({ left: activeEl.offsetLeft, width: activeEl.offsetWidth })
+      setHasMeasured(true)
+    }
+    measure()
+    // Tab widths change when the webfont arrives or the viewport resizes.
+    const observer = new ResizeObserver(measure)
+    observer.observe(nav)
+    return () => observer.disconnect()
+  }, [active, locale])
+
+  // On the home page, scroll in place instead of routing, so clicking the
+  // tab of the section you are already in still works.
+  const handleClick = (event: MouseEvent<HTMLAnchorElement>, section: string) => {
+    if (!onHome) return
+    event.preventDefault()
+    if (section === 'top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } else {
+      document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
 
   return (
     <div
       ref={navRef}
       className={`relative flex h-12 items-center justify-center rounded-full ${
-        pill ? ' border bg-card/60 shadow-lg shadow-black/50 backdrop-blur-md' : ''
+        pill ? 'border bg-card/60 shadow-lg shadow-black/50 backdrop-blur-md' : ''
       }`}
     >
       <motion.div
-        className='absolute inset-y-0 -z-10 rounded-full bg-linear-to-r from-primary/60 to-accent/60'
+        aria-hidden='true'
+        className='bg-brand absolute inset-y-0 rounded-full'
         initial={false}
         animate={{ ...indicator, opacity: hasMeasured ? 1 : 0 }}
         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
       />
-      {links.map((link) => (
-        <NavLink
-          key={link.path}
-          to={link.path}
-          data-active={pathname === link.path}
-          className={({ isActive }) =>
-            `text-md ${isActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'} px-4 py-2 font-medium transition-colors duration-300`
-          }
-        >
-          {link.name}
-        </NavLink>
-      ))}
+      {links.map((link) => {
+        const isActive = active === link.key
+        return (
+          <Link
+            key={link.key}
+            to={link.section === 'top' ? '/' : `/#${link.section}`}
+            onClick={(event) => handleClick(event, link.section)}
+            aria-current={isActive ? 'true' : undefined}
+            className={`relative px-2 py-2 text-[13px] font-medium whitespace-nowrap transition-colors duration-300 min-[420px]:px-3 min-[420px]:text-sm md:px-4 md:text-base ${
+              isActive ? 'text-white' : 'text-muted-foreground hover:text-foreground'
+            } ${link.key === 'home' && pill ? 'max-[480px]:hidden' : ''}`}
+          >
+            {translate(`navbar.${link.key}`)}
+          </Link>
+        )
+      })}
     </div>
   )
 }

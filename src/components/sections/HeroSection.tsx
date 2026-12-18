@@ -8,6 +8,7 @@ function HeroSection() {
   const { translate } = useLanguage()
   return (
     <section
+      id={'top'}
       className={'h-screen bg-linear-to-br from-primary/20 via-transparent to-accent/20 text-white'}
     >
       <div

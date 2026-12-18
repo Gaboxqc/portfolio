@@ -2,8 +2,11 @@
   "navbar": {
     "portfolio": "Portafolio",
     "home": "Inicio",
-    "courses": "Cursos",
     "projects": "Proyectos",
+    "how": "Cómo trabajo",
+    "learning": "Formación",
+    "contact": "Contacto",
+    "sections": "Secciones",
     "language": "Idioma"
   },
   "hero": {

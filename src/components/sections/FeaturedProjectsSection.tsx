@@ -32,7 +32,7 @@ export default function FeaturedProjectsSection() {
   const stepPct = projects.length > 0 ? 100 / projects.length : 0
 
   return (
-    <div className='container mx-auto flex flex-col items-center px-4 '>
+    <section id='work' className='container mx-auto flex flex-col items-center px-4 '>
       <h2 className='bg-linear-to-r from-foreground to-muted-foreground bg-clip-text text-center text-5xl font-bold text-transparent'>
         {translate('projects.title')}
       </h2>
@@ -100,6 +100,6 @@ export default function FeaturedProjectsSection() {
           </div>
         </div>
       )}
-    </div>
+    </section>
   )
 }

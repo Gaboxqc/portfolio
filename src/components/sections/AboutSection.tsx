@@ -8,7 +8,7 @@ function AboutSection() {
 
   return (
     <section
-      id={'about'}
+      id={'how'}
       className={'container mx-auto my-30 flex h-full flex-col items-center px-5 py-16 xl:h-screen'}
     >
       <h2

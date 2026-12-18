@@ -9,7 +9,7 @@ function CertificationsSection() {
   const { certifications, loading, error } = useCertifications({ limit: 4 })
   return (
     <section
-      id={'certifications'}
+      id={'learning'}
       className={'bg-linear-to-b from-primary/5 via-transparent to-accent/5 py-30'}
     >
       <div className='container mx-auto flex flex-col items-center py-16'>

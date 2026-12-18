@@ -18,8 +18,8 @@ const HomePage = () => {
   return (
     <div className={'flex w-full flex-col'}>
       <HeroSection />
-      <AboutSection />
       <FeaturedProjectsSection />
+      <AboutSection />
       <CertificationsSection />
       <ContactSection />
     </div>

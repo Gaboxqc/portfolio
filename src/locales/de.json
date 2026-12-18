@@ -1,9 +1,12 @@
 {
   "navbar": {
     "portfolio": "Portfolio",
-    "home": "Startseite",
-    "courses": "Kurse",
+    "home": "Start",
     "projects": "Projekte",
+    "how": "Arbeitsweise",
+    "learning": "Weiterbildung",
+    "contact": "Kontakt",
+    "sections": "Bereiche",
     "language": "Sprache"
   },
   "hero": {

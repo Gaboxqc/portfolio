@@ -56,7 +56,7 @@ const Footer = () => {
             <h4 className={'text-lg'}>{translate('footer.navigation')}</h4>
             <ul className={'my-4 flex flex-col gap-4 text-muted-foreground'}>
               <li>
-                <Link to={'/#about'}>{translate('footer.about')}</Link>
+                <Link to={'/#how'}>{translate('footer.about')}</Link>
               </li>
               <li>
                 <Link to={'/projects'}>{translate('footer.projects')}</Link>
