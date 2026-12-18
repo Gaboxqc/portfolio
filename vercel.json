@@ -1,11 +1,7 @@
 {
   "rewrites": [
-    { "source": "/vendor",
-      "destination": "https://vendor-kf2h.onrender.com/"
-    },
-    { "source": "/vendor/:path*",
-      "destination": "https://vendor-kf2h.onrender.com/:path*"
-    },
+    { "source": "/vendor", "destination": "https://vendor-kf2h.onrender.com/" },
+    { "source": "/vendor/:path*", "destination": "https://vendor-kf2h.onrender.com/:path*" },
     {
       "source": "/gameradar",
       "destination": "https://gameradar-wine.vercel.app/"

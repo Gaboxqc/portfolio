@@ -2,94 +2,120 @@
   "navbar": {
     "portfolio": "Portafolio",
     "home": "Inicio",
-    "courses": "Cursos",
     "projects": "Proyectos",
+    "how": "Cómo trabajo",
+    "learning": "Formación",
+    "contact": "Contacto",
     "language": "Idioma"
   },
   "hero": {
-    "available": "Disponible para nuevos proyectos",
-    "subtitle": "Desarrollador de software",
-    "description": "Soy un desarrollador que disfruta aprendiendo a dominar nuevas tecnologías para construir productos digitales útiles. Mis certificaciones son mi base técnica, y uso la IA como aliada para el diseño de interfaces.",
-    "projects": "Ver proyectos",
-    "contact": "Contáctame"
+    "subtitle": "Desarrollador full-stack",
+    "title": "Construyo aplicaciones web que convierten datos desordenados en una respuesta clara.",
+    "body": "Soy Gabriel Mayorga, desarrollador full-stack en Managua, Nicaragua. Trabajo con React, TypeScript y FastAPI, desde el esquema de la base de datos hasta la última pantalla. Disponible para proyectos freelance y puestos remotos a tiempo completo.",
+    "see-work": "Ver mis proyectos",
+    "view-cv": "Ver CV",
+    "email": "Correo",
+    "products": "Mis productos",
+    "site": "Este sitio y su API"
   },
-  "about": {
-    "title": "Creando soluciones digitales con dedicación",
-    "second-title": "Tecnologías y herramientas",
-    "description": "Lo que me falta de experiencia laboral en empresas, lo compenso con estudio constante y una enorme pasión por lo que hago. Disfruto construir productos digitales que funcionen bien, aplicando siempre las mejores prácticas que he ido aprendiendo y certificando. Me adapto rápido a cualquier herramienta",
-    "clean-code": "Código limpio",
-    "clean-code-description": "Escribir código ordenado, mantenible y escalable es mi prioridad. Creo que una buena estructura es la clave para que cualquier proyecto crezca sin problemas.",
-    "ai-interfaces": "Interfaces con IA",
-    "ai-interfaces-description": "No soy diseñador, pero uso la IA como una herramienta aliada para generar interfaces modernas y atractivas, asegurándome de que sean intuitivas.",
-    "high-performance": "Alto Rendimiento",
-    "high-performance-description": "Me obsesiona que los programas funcionen rápido. Optimizo cada recurso para que la respuesta del software sea lo más eficiente posible.",
-    "fast-delivery": "Entrega Rápida",
-    "fast-delivery-description": "Trabajo de manera organizada y ágil. Me enfoco en avanzar por pasos y lograr resultados funcionales rápido para poder mejorar sobre la marcha."
+  "how": {
+    "title": "Cómo trabajo",
+    "lead": "El mismo proceso en cada proyecto, sea mío o de un cliente.",
+    "plan-title": "Primero el plan, después el código",
+    "plan": "Escribo los requisitos, el diseño y las tareas, y acordamos cada uno antes de empezar. Cambiar un documento cuesta menos que cambiar código.",
+    "slice-title": "Una función completa a la vez",
+    "slice": "Cada función pasa por todas las capas, de la base de datos a la pantalla, y queda probada y funcionando antes de empezar la siguiente.",
+    "cheap-title": "Barato de mantener",
+    "cheap": "Publico en planes gratuitos como Vercel, Render y Neon, y diseño pensando en sus límites, como servidores que se duermen sin tráfico.",
+    "ai-title": "La IA como herramienta, no como autora",
+    "ai": "Uso IA para avanzar más rápido en código y diseño, y leo y pruebo todo lo que escribe antes de publicarlo.",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "ops": "Pruebas y despliegue"
   },
   "projects": {
-    "title": "Proyectos Principales",
-    "subtitle": "Una selección de mis proyectos principales, donde empiezo a llevar todo lo aprendido en mis certificaciones a la práctica y a la realidad.",
-    "all-projects": "Ver todos los proyectos"
+    "title": "Proyectos destacados",
+    "lead": "Cuatro productos que diseñé, construí y publiqué por mi cuenta, todos funcionando hoy.",
+    "all-projects": "Ver todos los proyectos",
+    "open-app": "Abrir la app",
+    "read-code": "Ver el código"
   },
-  "certifications": {
-    "title": "Certificaciones",
-    "subtitle": "Formación y cursos validados que respaldan mis conocimientos y mi capacidad técnica.",
-    "all-courses": "Ver todos"
+  "learning": {
+    "title": "Siempre estudiando",
+    "body": "{n} cursos y certificados desde 2022, la mayoría en Platzi. Este año me he enfocado en Python, FastAPI e inglés conversacional.",
+    "link": "Ver todos los cursos y certificados"
   },
   "contact": {
-    "title": "Creemos algo excepcional juntos",
-    "subtitle": "Estoy disponible para proyectos freelance o integrarme a un equipo a tiempo completo",
-    "location": "Ubicación",
-    "conversation": "Iniciar conversación"
+    "available": "Disponible para nuevos proyectos",
+    "title": "¿Tienes un proyecto o un puesto en mente?",
+    "lead": "Cuéntame qué estás construyendo. El correo es la forma más rápida de contactarme.",
+    "send": "Enviar un correo",
+    "copy": "Copiar dirección",
+    "copied": "Dirección copiada",
+    "location": "Managua, Nicaragua",
+    "hours": "Lunes a viernes, de 2 a 10 p. m. (UTC−6)",
+    "email": "Correo"
   },
   "footer": {
-    "title": "Desarrollador full-stack enfocado en crear soluciones digitales funcionales. Combino una sólida base certificada con el uso de IA para resolver problemas y diseñar interfaces.",
-    "navigation": "Navegación",
-    "about": "Sobre mí",
-    "projects": "Proyectos",
-    "courses": "Cursos",
-    "contact": "Contacto",
-    "services": "Servicios",
-    "web-development": "Desarrollo Web",
-    "app-development": "Desarrollo Móvil",
-    "desktop-development": "Desarrollo de escritorio",
-    "mentoring": "Mentorías",
-    "time": "Lun - Vie, 2PM - 10PM (GMT-6)",
-    "rights": "Todos los derechos reservados.",
-    "privacy": "Política de Privacidad",
-    "service": "Términos de Servicio"
+    "built": "Hecho con React y FastAPI.",
+    "code": "El código está en GitHub."
   },
   "course-section": {
-    "title": "Cursos y certificaciones",
-    "description": "Un registro completo de mis certificaciones profesionales, validando experiencia en desarrollo, cloud computing, DevOps y seguridad.",
-    "category_filter": "Filtrar por categoría",
-    "tag_filter": "Filtrar por etiqueta",
-    "founded_projects": "proyectos encontrados",
-    "clean_filter": "Limpiar filtros",
-    "main_certification": "Certificaciones principales",
-    "all_courses": "Todos los cursos",
-    "back": "Volver"
+    "title": "Formación",
+    "description": "Todos los cursos y certificados que he completado desde 2022, la mayoría en Platzi. Cada uno enlaza a su diploma.",
+    "certs": "Certificados",
+    "areas": "Por área",
+    "all-areas": "Todos los cursos",
+    "area-note": "Toca un área para filtrar la lista.",
+    "all": "Todos los cursos",
+    "search": "Buscar cursos",
+    "tag_filter": "Tecnología",
+    "found": "{n} cursos encontrados",
+    "found-one": "1 curso encontrado",
+    "clear": "Limpiar filtros",
+    "view": "Ver certificado",
+    "diploma": "Diploma",
+    "year-count": "{n} cursos",
+    "year-count-one": "1 curso",
+    "back": "Volver",
+    "categories": {
+      "Frontend": "Frontend",
+      "Backend": "Backend",
+      "Complementario": "Complementarios"
+    }
   },
   "project-section": {
     "title": "Proyectos",
-    "description": "Una colección completa de proyectos que abarcan desarrollo web, aplicaciones móviles, herramientas open source y soluciones empresariales.",
-    "type_filter": "Filtrar por tipo de proyecto",
-    "difficulty_filter": "Filtrar por dificultad",
-    "tag_filter": "Filtrar por etiqueta",
-    "founded_projects": "proyectos encontrados",
-    "clean_filter": "Limpiar filtros",
+    "description": "Todo lo que he construido, desde mi primera página en HTML en 2022 hasta los productos que mantengo hoy.",
     "search": "Buscar proyectos",
-    "back": "Volver"
+    "difficulty_filter": "Dificultad",
+    "tag_filter": "Tecnología",
+    "found": "{n} proyectos encontrados",
+    "found-one": "1 proyecto encontrado",
+    "clear": "Limpiar filtros",
+    "featured": "Destacado",
+    "back": "Volver",
+    "levels": {
+      "Junior": "Junior",
+      "Intermediate": "Intermedio",
+      "Advanced": "Avanzado",
+      "Expert": "Experto"
+    }
   },
   "state": {
     "error": "No se pudieron cargar los datos. Inténtalo de nuevo más tarde.",
-    "no-projects": "No se encontraron proyectos.",
-    "no-courses": "No se encontraron cursos.",
-    "no-certifications": "No se encontraron certificaciones."
+    "no-projects": "Ningún proyecto coincide con estos filtros. Quita uno para ver más.",
+    "no-courses": "Ningún curso coincide con estos filtros. Quita uno para ver más."
   },
   "not-found": {
     "title": "Página no encontrada",
     "description": "La página que buscas no existe o fue movida.",
     "back": "Volver al inicio"
+  },
+  "error-page": {
+    "title": "Esta página no se pudo cargar",
+    "body": "Algo falló mientras se cargaba esta página. Recargarla suele solucionarlo.",
+    "reload": "Recargar la página",
+    "home": "Volver al inicio"
   }
 }

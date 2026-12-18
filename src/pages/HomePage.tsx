@@ -11,15 +11,15 @@ const HomePage = () => {
 
   useDocumentMeta({
     title: translate('hero.subtitle'),
-    description: translate('hero.description'),
+    description: translate('hero.body'),
     path: '/',
   })
 
   return (
     <div className={'flex w-full flex-col'}>
       <HeroSection />
-      <AboutSection />
       <FeaturedProjectsSection />
+      <AboutSection />
       <CertificationsSection />
       <ContactSection />
     </div>

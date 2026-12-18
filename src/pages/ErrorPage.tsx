@@ -1,12 +1,16 @@
 import { isRouteErrorResponse, Link, useRouteError } from 'react-router'
+import LanguageProvider from '../context/LanguageContext'
+import UseLanguage from '../hooks/useLanguage'
 
 /**
  * Route-level error boundary. Rendered instead of the layout when anything in the
  * route tree throws, so a single bad render degrades to a recoverable page rather
- * than a blank screen.
+ * than a blank screen. It sits outside the layout, so it brings its own
+ * LanguageProvider to show the text in the visitor's language.
  */
-const ErrorPage = () => {
+const ErrorContent = () => {
   const error = useRouteError()
+  const { translate } = UseLanguage()
 
   const status = isRouteErrorResponse(error) ? error.status : null
   const detail = isRouteErrorResponse(error)
@@ -18,28 +22,32 @@ const ErrorPage = () => {
   return (
     <main className='flex min-h-screen flex-col items-center justify-center gap-6 px-4 text-center'>
       {status && <p className='text-6xl font-bold text-accent'>{status}</p>}
-      <h1 className='text-3xl'>Something went wrong</h1>
-      <p className='max-w-md text-muted-foreground'>
-        An unexpected error occurred while loading this page. Reloading usually fixes it.
-      </p>
-      {detail && <p className='max-w-md text-sm text-muted-foreground/70'>{detail}</p>}
-      <div className='flex gap-4'>
+      <h1 className='text-heading text-3xl'>{translate('error-page.title')}</h1>
+      <p className='max-w-md text-body'>{translate('error-page.body')}</p>
+      {detail && <p className='max-w-md text-sm text-muted-foreground'>{detail}</p>}
+      <div className='flex flex-wrap justify-center gap-4'>
         <button
           type='button'
           onClick={() => window.location.reload()}
-          className='cursor-pointer rounded-lg bg-primary/20 px-6 py-3 outline-1 hover:bg-primary/30'
+          className='bg-brand inline-flex min-h-13 cursor-pointer items-center justify-center rounded-xl px-7 font-semibold text-white'
         >
-          Reload
+          {translate('error-page.reload')}
         </button>
         <Link
           to='/'
-          className='rounded-lg bg-linear-to-r from-primary to-accent px-6 py-3 text-white'
+          className='inline-flex min-h-13 items-center justify-center rounded-xl border border-white/14 bg-white/3 px-7 font-medium text-foreground transition hover:border-white/28 hover:bg-white/7'
         >
-          Back home
+          {translate('error-page.home')}
         </Link>
       </div>
     </main>
   )
 }
+
+const ErrorPage = () => (
+  <LanguageProvider>
+    <ErrorContent />
+  </LanguageProvider>
+)
 
 export default ErrorPage

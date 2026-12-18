@@ -2,94 +2,120 @@
   "navbar": {
     "portfolio": "Portfolio",
     "home": "Home",
-    "courses": "Courses",
     "projects": "Projects",
+    "how": "How I work",
+    "learning": "Learning",
+    "contact": "Contact",
     "language": "Language"
   },
   "hero": {
-    "available": "Available to new projects",
-    "subtitle": "Software Developer",
-    "description": "I’m a developer who loves mastering new technologies to build useful digital products. My certifications are my technical foundation, and I use AI as a helpful ally for interface design.",
-    "projects": "View projects",
-    "contact": "Contact me"
+    "subtitle": "Full-stack developer",
+    "title": "I build web apps that turn messy data into a clear answer.",
+    "body": "I'm Gabriel Mayorga, a full-stack developer in Managua, Nicaragua. I work with React, TypeScript and FastAPI, from the database schema to the last screen. Open to freelance projects and full-time remote roles.",
+    "see-work": "See my work",
+    "view-cv": "View CV",
+    "email": "Email",
+    "products": "My products",
+    "site": "This site and its API"
   },
-  "about": {
-    "title": "Building digital solutions with dedication",
-    "second-title": "Technologies and Tools",
-    "description": "What I might lack in traditional workplace experience, I make up for with constant study and a real passion for what I do. I enjoy building digital products that run smoothly, always following the best practices I’ve learned and certified. I adapt quickly to any tool",
-    "clean-code": "Clean code",
-    "clean-code-description": "Writing tidy, maintainable, and scalable code is my priority. I believe a solid structure is key for any project to grow without issues.",
-    "ai-interfaces": "AI-Powered Interfaces",
-    "ai-interfaces-description": "I’m not a designer, but I use AI as a helpful tool to generate modern and attractive interfaces, making sure they stay intuitive",
-    "high-performance": "High Performance",
-    "high-performance-description": "I'm big on making programs run fast. I optimize every resource to ensure the software's response is as efficient as possible.",
-    "fast-delivery": "Fast Delivery",
-    "fast-delivery-description": "I work in an organized, agile way. I focus on taking things step-by-step and delivering working results quickly so I can improve along the way."
+  "how": {
+    "title": "How I work",
+    "lead": "The same process on every project, whether it is mine or a client's.",
+    "plan-title": "The plan comes before the code",
+    "plan": "I write down requirements, design and tasks, and we agree on each before I start. Changing a document is cheaper than changing code.",
+    "slice-title": "One working feature at a time",
+    "slice": "Each feature goes through every layer, from the database to the screen, and is tested and working before the next one starts.",
+    "cheap-title": "Cheap to run",
+    "cheap": "I deploy on free plans such as Vercel, Render and Neon, and design around their limits, like servers that sleep when idle.",
+    "ai-title": "AI as a tool, not an author",
+    "ai": "I use AI to move faster on code and design, and I read and test everything it writes before it ships.",
+    "frontend": "Front end",
+    "backend": "Back end",
+    "ops": "Testing and deploy"
   },
   "projects": {
-    "title": "Main Projects",
-    "subtitle": "A look at the technical challenges I’ve solved to put my knowledge into practice and keep learning.",
-    "all-projects": "View all projects"
+    "title": "Selected work",
+    "lead": "Four products I designed, built and deployed on my own, all running today.",
+    "all-projects": "View all projects",
+    "open-app": "Open the app",
+    "read-code": "Read the code"
   },
-  "certifications": {
-    "title": "Certifications",
-    "subtitle": "Validated courses and training that back up my knowledge and technical skills.",
-    "all-courses": "View courses"
+  "learning": {
+    "title": "Always studying",
+    "body": "{n} courses and certificates since 2022, most of them on Platzi. This year I have focused on Python, FastAPI and spoken English.",
+    "link": "See all courses and certificates"
   },
   "contact": {
-    "title": "Let's build something exceptional together",
-    "subtitle": "I'm available for freelance projects or joining a team full-time",
-    "location": "Location",
-    "conversation": "Start a conversation"
+    "available": "Available for new work",
+    "title": "Have a project or a role in mind?",
+    "lead": "Tell me what you are building. Email is the fastest way to reach me.",
+    "send": "Send an email",
+    "copy": "Copy address",
+    "copied": "Address copied",
+    "location": "Managua, Nicaragua",
+    "hours": "Monday to Friday, 2 to 10 PM (UTC−6)",
+    "email": "Email"
   },
   "footer": {
-    "title": "Full-stack developer focused on creating functional digital solutions. I combine a solid certified background with the use of AI to solve problems and design interfaces.",
-    "navigation": "Navigation",
-    "about": "About me",
-    "projects": "Projects",
-    "courses": "Courses",
-    "contact": "Contact",
-    "services": "Services",
-    "web-development": "Web Development",
-    "app-development": "Mobile Development",
-    "desktop-development": "Desktop Development",
-    "mentoring": "Mentoring",
-    "time": "Mon - Fri, 2PM - 10PM (GMT-6)",
-    "rights": "All rights reserved.",
-    "privacy": "Privacy Policy",
-    "service": "Terms of Service"
+    "built": "Built with React and FastAPI.",
+    "code": "The code is on GitHub."
   },
   "course-section": {
-    "title": "Courses and certifications",
-    "description": "A complete record of my professional certifications, validating expertise in development, cloud computing, DevOps, and security.",
-    "category_filter": "Filter by category",
-    "tag_filter": "Filter by tag",
-    "founded_projects": "projects found",
-    "clean_filter": "Clear filters",
-    "main_certification": "Main certifications",
-    "all_courses": "All courses",
-    "back": "Back"
+    "title": "Learning",
+    "description": "Every course and certificate I have completed since 2022, most of them on Platzi. Each one links to its diploma.",
+    "certs": "Certificates",
+    "areas": "By area",
+    "all-areas": "All courses",
+    "area-note": "Tap an area to filter the list.",
+    "all": "All courses",
+    "search": "Search courses",
+    "tag_filter": "Technology",
+    "found": "{n} courses found",
+    "found-one": "1 course found",
+    "clear": "Clear filters",
+    "view": "View certificate",
+    "diploma": "Diploma",
+    "year-count": "{n} courses",
+    "year-count-one": "1 course",
+    "back": "Back",
+    "categories": {
+      "Frontend": "Front end",
+      "Backend": "Back end",
+      "Complementario": "Complementary"
+    }
   },
   "project-section": {
     "title": "Projects",
-    "description": "A comprehensive collection of projects spanning web development, mobile applications, open-source tools, and enterprise solutions.",
-    "type_filter": "Filter by project type",
-    "difficulty_filter": "Filter by difficulty",
-    "tag_filter": "Filter by tag",
-    "founded_projects": "projects found",
-    "clean_filter": "Clear filters",
+    "description": "Everything I have built, from my first HTML page in 2022 to the products I run today.",
     "search": "Search projects",
-    "back": "Back"
+    "difficulty_filter": "Difficulty",
+    "tag_filter": "Technology",
+    "found": "{n} projects found",
+    "found-one": "1 project found",
+    "clear": "Clear filters",
+    "featured": "Featured",
+    "back": "Back",
+    "levels": {
+      "Junior": "Junior",
+      "Intermediate": "Intermediate",
+      "Advanced": "Advanced",
+      "Expert": "Expert"
+    }
   },
   "state": {
     "error": "The data could not be loaded. Please try again later.",
-    "no-projects": "No projects found.",
-    "no-courses": "No courses found.",
-    "no-certifications": "No certifications found."
+    "no-projects": "No project matches these filters. Remove one to see more.",
+    "no-courses": "No course matches these filters. Remove one to see more."
   },
   "not-found": {
     "title": "Page not found",
     "description": "The page you are looking for does not exist or has been moved.",
     "back": "Back home"
+  },
+  "error-page": {
+    "title": "This page failed to load",
+    "body": "Something broke while this page was loading. Reloading usually fixes it.",
+    "reload": "Reload the page",
+    "home": "Back home"
   }
 }

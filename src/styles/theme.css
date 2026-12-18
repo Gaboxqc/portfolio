@@ -1,24 +1,30 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #050a14;
-  --foreground: #ffffff;
-  --muted-foreground: #8b9dc3;
-  --card: #0a1628;
-  --border: rgba(91, 141, 239, 0.15);
-  --primary: #5b8def;
-  --accent: #00d4ff;
+  --background: #060c1b;
+  --foreground: #eef3ff;
+  --body: #b6c3de;
+  --muted-foreground: #7f90b4;
+  --card: #0c1831;
+  --border: rgba(110, 143, 255, 0.14);
+  --border-strong: rgba(110, 143, 255, 0.28);
+  --primary: #6e8fff;
+  --accent: #2ee0f5;
+  --link: #7fe6f7;
   --radius: 0.75rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-body: var(--body);
   --color-muted-foreground: var(--muted-foreground);
   --color-card: var(--card);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-primary: var(--primary);
   --color-accent: var(--accent);
+  --color-link: var(--link);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);

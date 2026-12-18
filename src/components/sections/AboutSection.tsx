@@ -1,58 +1,57 @@
-import SkillCard from '../cards/SkillCard'
-import Badge from '../ui/Badge'
 import useLanguage from '../../hooks/useLanguage'
-import { ArtIcon, CodeIcon, LightningIcon, RocketIcon } from '../../assets/icons/index'
+
+const steps = ['plan', 'slice', 'cheap', 'ai'] as const
+
+const stack = [
+  { key: 'frontend', items: ['React', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Vite'] },
+  { key: 'backend', items: ['Python', 'FastAPI', 'SQLModel', 'PostgreSQL', 'Alembic'] },
+  { key: 'ops', items: ['Vitest', 'pytest', 'GitHub Actions', 'Docker', 'Vercel', 'Render'] },
+] as const
 
 function AboutSection() {
   const { translate } = useLanguage()
 
   return (
     <section
-      id={'about'}
-      className={'container mx-auto my-30 flex h-full flex-col items-center px-5 py-16 xl:h-screen'}
+      id={'how'}
+      className='bg-linear-to-b from-transparent via-primary/7 to-transparent py-14 md:py-20'
     >
-      <h2
-        className={
-          'bg-linear-to-r from-foreground to-muted-foreground bg-clip-text text-center text-5xl leading-16 text-transparent'
-        }
-      >
-        {translate('about.title')}
-      </h2>
-      <p className={'mx-4 my-8 text-center leading-7 text-muted-foreground'}>
-        {translate('about.description')}
-      </p>
-      <div className={'grid gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'}>
-        <SkillCard
-          icon={CodeIcon}
-          title={translate('about.clean-code')}
-          description={translate('about.clean-code-description')}
-        />
-        <SkillCard
-          icon={ArtIcon}
-          title={translate('about.ai-interfaces')}
-          description={translate('about.ai-interfaces-description')}
-        />
-        <SkillCard
-          icon={RocketIcon}
-          title={translate('about.high-performance')}
-          description={translate('about.high-performance-description')}
-        />
-        <SkillCard
-          icon={LightningIcon}
-          title={translate('about.fast-delivery')}
-          description={translate('about.fast-delivery-description')}
-        />
-      </div>
-      <h2 className={'my-10 text-2xl'}>{translate('about.second-title')}</h2>
-      <div className='grid w-full grid-cols-2 gap-3 gap-y-6 md:grid-cols-3 lg:grid-cols-4'>
-        <Badge variant='tile' text={'HTML'} />
-        <Badge variant='tile' text={'CSS'} />
-        <Badge variant='tile' text={'JavaScript'} />
-        <Badge variant='tile' text={'Python'} />
-        <Badge variant='tile' text={'React'} />
-        <Badge variant='tile' text={'FastAPI'} />
-        <Badge variant='tile' text={'PostgreSQL'} />
-        <Badge variant='tile' text={'Figma'} />
+      <div className='container mx-auto px-6'>
+        <div className='mb-9 grid items-end gap-x-12 gap-y-5 md:grid-cols-2'>
+          <h2 className='text-heading text-[clamp(36px,4.4vw,52px)] leading-[1.1] font-medium'>
+            {translate('how.title')}
+          </h2>
+          <p className='max-w-[34em] text-body'>{translate('how.lead')}</p>
+        </div>
+
+        <div className='grid gap-x-16 gap-y-11 md:grid-cols-2'>
+          {steps.map((step) => (
+            <div key={step} className='border-t border-border-strong pt-5.5'>
+              <h3 className='mb-2.5 text-[22px] leading-[1.2] font-medium'>
+                {translate(`how.${step}-title`)}
+              </h3>
+              <p className='text-body'>{translate(`how.${step}`)}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className='mt-14 grid gap-8 md:grid-cols-3'>
+          {stack.map(({ key, items }) => (
+            <div key={key}>
+              <h3 className='mb-3.5 text-lg font-medium'>{translate(`how.${key}`)}</h3>
+              <ul className='flex flex-wrap gap-2'>
+                {items.map((item) => (
+                  <li
+                    key={item}
+                    className='rounded-xl border border-border-strong bg-primary/10 px-3.5 py-1.5 text-sm text-[#c7d3ee]'
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   )

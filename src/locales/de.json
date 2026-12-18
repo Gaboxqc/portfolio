@@ -1,95 +1,121 @@
 {
   "navbar": {
     "portfolio": "Portfolio",
-    "home": "Startseite",
-    "courses": "Kurse",
+    "home": "Start",
     "projects": "Projekte",
+    "how": "Arbeitsweise",
+    "learning": "Weiterbildung",
+    "contact": "Kontakt",
     "language": "Sprache"
   },
   "hero": {
-    "available": "Verfügbar für neue Projekte",
-    "subtitle": "Softwareentwickler",
-    "description": "Ich bin ein Entwickler, der es liebt, neue Technologien zu lernen, um nützliche digitale Produkte zu bauen. Meine Zertifikate sind mein technisches Fundament, und ich nutze KI als clevere Unterstützung für das Interface-Design.",
-    "projects": "Projekte anzeigen",
-    "contact": "Kontaktiere mich"
+    "subtitle": "Full-Stack-Entwickler",
+    "title": "Ich baue Web-Apps, die aus verstreuten Daten eine klare Antwort machen.",
+    "body": "Ich bin Gabriel Mayorga, Full-Stack-Entwickler in Managua, Nicaragua. Ich arbeite mit React, TypeScript und FastAPI, vom Datenbankschema bis zur letzten Ansicht. Offen für Freelance-Projekte und Festanstellungen in Remote-Teams.",
+    "see-work": "Projekte ansehen",
+    "view-cv": "Lebenslauf ansehen",
+    "email": "E-Mail",
+    "products": "Meine Produkte",
+    "site": "Diese Website und ihre API"
   },
-  "about": {
-    "title": "Digitale Lösungen mit vollem Einsatz entwickeln",
-    "second-title": "Technologien und Werkzeuge",
-    "description": "Was mir an traditioneller Berufserfahrung in Unternehmen fehlt, mache ich durch ständiges Lernen und echte Leidenschaft wett. Es macht mir Spaß, digitale Produkte zu bauen, die rund laufen. Dabei wende ich immer die Best Practices an, die ich mir durch Zertifikate erarbeitet habe. Ich passe mich schnell an jedes Tool an.",
-    "clean-code": "Sauberer Code",
-    "clean-code-description": "Strukturierter, wartbarer und skalierbarer Code steht bei mir an erster Stelle. Nur mit einer guten Basis kann ein Projekt problemlos wachsen.",
-    "ai-interfaces": "KI-gestützte Interfaces",
-    "ai-interfaces-description": "Ich bin kein Designer, aber ich nutze KI als praktisches Werkzeug, um moderne und ansprechende Oberflächen zu gestalten, die intuitiv bleiben",
-    "high-performance": "Hohe Performance",
-    "high-performance-description": "Ich lege großen Wert darauf, dass Programme schnell laufen. Ich optimiere jede Ressource, damit die Software so effizient wie möglich reagiert.",
-    "fast-delivery": "Schnelle Umsetzung",
-    "fast-delivery-description": "Ich arbeite organisiert und agil. Mein Fokus liegt darauf, schnell funktionierende Zwischenstände zu liefern, um darauf flexibel aufzubauen."
+  "how": {
+    "title": "Wie ich arbeite",
+    "lead": "Bei jedem Projekt derselbe Ablauf, ob eigenes oder Kundenprojekt.",
+    "plan-title": "Erst der Plan, dann der Code",
+    "plan": "Ich halte Anforderungen, Entwurf und Aufgaben schriftlich fest, und wir stimmen jeden Schritt ab, bevor ich beginne. Ein Dokument zu ändern ist günstiger, als Code zu ändern.",
+    "slice-title": "Eine fertige Funktion nach der anderen",
+    "slice": "Jede Funktion durchläuft alle Schichten, von der Datenbank bis zur Oberfläche, und ist getestet und lauffähig, bevor die nächste beginnt.",
+    "cheap-title": "Günstig im Betrieb",
+    "cheap": "Ich veröffentliche auf kostenlosen Plänen wie Vercel, Render und Neon und plane ihre Grenzen ein, etwa Server, die ohne Anfragen in den Ruhezustand gehen.",
+    "ai-title": "KI als Werkzeug, nicht als Autor",
+    "ai": "Ich nutze KI, um bei Code und Design schneller voranzukommen, und lese und teste alles, was sie schreibt, bevor es live geht.",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "ops": "Tests und Deployment"
   },
   "projects": {
-    "title": "Wichtigste Projekte",
-    "subtitle": "Ein Einblick in die technischen Herausforderungen, die ich gelöst habe, um mein Wissen in die Praxis umzusetzen und mich weiterzuentwickeln.",
-    "all-projects": "Alle Projekte anzeigen"
+    "title": "Ausgewählte Projekte",
+    "lead": "Vier Produkte, die ich allein entworfen, entwickelt und veröffentlicht habe. Alle laufen heute.",
+    "all-projects": "Alle Projekte ansehen",
+    "open-app": "App öffnen",
+    "read-code": "Code ansehen"
   },
-  "certifications": {
-    "title": "Zertifizierungen",
-    "subtitle": "Validierte Kurse und Weiterbildungen, die mein Wissen und meine technischen Fähigkeiten belegen.",
-    "all-courses": "Alle anzeigen"
+  "learning": {
+    "title": "Ich lerne ständig weiter",
+    "body": "{n} Kurse und Zertifikate seit 2022, die meisten bei Platzi. Dieses Jahr lag mein Schwerpunkt auf Python, FastAPI und gesprochenem Englisch.",
+    "link": "Alle Kurse und Zertifikate ansehen"
   },
   "contact": {
-    "title": "Lass uns zusammen etwas Großartiges schaffen",
-    "subtitle": "Ich stehe für freiberufliche Projekte zur Verfügung oder bin bereit, mich in ein Team auf Vollzeitbasis zu integrieren",
-    "location": "Standort",
-    "conversation": "Gespräch beginnen"
+    "available": "Verfügbar für neue Projekte",
+    "title": "Sie haben ein Projekt oder eine Stelle im Kopf?",
+    "lead": "Erzählen Sie mir, woran Sie arbeiten. Per E-Mail erreichen Sie mich am schnellsten.",
+    "send": "E-Mail schreiben",
+    "copy": "Adresse kopieren",
+    "copied": "Adresse kopiert",
+    "location": "Managua, Nicaragua",
+    "hours": "Montag bis Freitag, 14 bis 22 Uhr (UTC−6)",
+    "email": "E-Mail"
   },
   "footer": {
-    "title": "Full-Stack-Entwickler mit dem Fokus auf funktionale digitale Lösungen. Ich verbinde ein solides zertifiziertes Fundament mit dem Einsatz von KI, um Probleme zu lösen und Interfaces zu gestalten.",
-    "navigation": "Navigation",
-    "about": "Über mich",
-    "courses": "Kurse",
-    "projects": "Projekte",
-    "contact": "Kontakt",
-    "services": "Dienstleistungen",
-    "web-development": "Webentwicklung",
-    "app-development": "App-Entwicklung",
-    "desktop-development": "Desktop-Entwicklung",
-    "mentoring": "Mentoring",
-    "time": "Mo – Fr, 14:00 – 22:00 Uhr (GMT-6)",
-    "rights": "Alle Rechte vorbehalten.",
-    "privacy": "Datenschutzerklärung",
-    "service": "Nutzungsbedingungen"
+    "built": "Mit React und FastAPI gebaut.",
+    "code": "Der Code liegt auf GitHub."
   },
   "course-section": {
-    "title": "Kurse und Zertifikate",
-    "description": "Eine vollständige Übersicht meiner professionellen Zertifizierungen, die meine Expertise in den Bereichen Entwicklung, Cloud Computing, DevOps und Sicherheit belegen.",
-    "category_filter": "Nach Kategorie filtern",
-    "tag_filter": "Nach Tag filtern",
-    "founded_projects": "Projekte gefunden",
-    "clean_filter": "Filter löschen",
-    "main_certification": "Hauptzertifizierungen",
-    "all_courses": "Alle Kurse",
-    "back": "Zurück"
+    "title": "Weiterbildung",
+    "description": "Alle Kurse und Zertifikate, die ich seit 2022 abgeschlossen habe, die meisten bei Platzi. Jeder Eintrag verlinkt auf sein Diplom.",
+    "certs": "Zertifikate",
+    "areas": "Nach Bereich",
+    "all-areas": "Alle Kurse",
+    "area-note": "Tippen Sie auf einen Bereich, um die Liste zu filtern.",
+    "all": "Alle Kurse",
+    "search": "Kurse durchsuchen",
+    "tag_filter": "Technologie",
+    "found": "{n} Kurse gefunden",
+    "found-one": "1 Kurs gefunden",
+    "clear": "Filter zurücksetzen",
+    "view": "Zertifikat ansehen",
+    "diploma": "Diplom",
+    "year-count": "{n} Kurse",
+    "year-count-one": "1 Kurs",
+    "back": "Zurück",
+    "categories": {
+      "Frontend": "Frontend",
+      "Backend": "Backend",
+      "Complementario": "Ergänzend"
+    }
   },
   "project-section": {
     "title": "Projekte",
-    "description": "Eine umfassende Sammlung von Projekten aus den Bereichen Webentwicklung, mobile Apps, Open-Source-Tools und Unternehmenslösungen.",
-    "type_filter": "Nach Projekttyp filtern",
-    "difficulty_filter": "Nach Schwierigkeitsgrad filtern",
-    "tag_filter": "Nach Tag filtern",
-    "founded_projects": "Projekte gefunden",
-    "clean_filter": "Filter löschen",
-    "search": "Projekte suchen",
-    "back": "Zurück"
+    "description": "Alles, was ich gebaut habe, von meiner ersten HTML-Seite 2022 bis zu den Produkten, die ich heute betreibe.",
+    "search": "Projekte durchsuchen",
+    "difficulty_filter": "Schwierigkeit",
+    "tag_filter": "Technologie",
+    "found": "{n} Projekte gefunden",
+    "found-one": "1 Projekt gefunden",
+    "clear": "Filter zurücksetzen",
+    "featured": "Hervorgehoben",
+    "back": "Zurück",
+    "levels": {
+      "Junior": "Einsteiger",
+      "Intermediate": "Mittel",
+      "Advanced": "Fortgeschritten",
+      "Expert": "Experte"
+    }
   },
   "state": {
-    "error": "Die Daten konnten nicht geladen werden. Bitte versuche es später erneut.",
-    "no-projects": "Keine Projekte gefunden.",
-    "no-courses": "Keine Kurse gefunden.",
-    "no-certifications": "Keine Zertifizierungen gefunden."
+    "error": "Die Daten konnten nicht geladen werden. Bitte versuchen Sie es später erneut.",
+    "no-projects": "Kein Projekt passt zu diesen Filtern. Entfernen Sie einen, um mehr zu sehen.",
+    "no-courses": "Kein Kurs passt zu diesen Filtern. Entfernen Sie einen, um mehr zu sehen."
   },
   "not-found": {
     "title": "Seite nicht gefunden",
     "description": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
     "back": "Zurück zur Startseite"
+  },
+  "error-page": {
+    "title": "Diese Seite konnte nicht geladen werden",
+    "body": "Beim Laden dieser Seite ist ein Fehler aufgetreten. Neu laden behebt das meistens.",
+    "reload": "Seite neu laden",
+    "home": "Zurück zur Startseite"
   }
 }

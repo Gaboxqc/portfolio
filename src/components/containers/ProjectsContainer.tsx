@@ -2,6 +2,7 @@ import ProjectCard from '../cards/ProjectCard'
 import AsyncCollection from '../ui/AsyncCollection'
 import useLanguage from '../../hooks/useLanguage'
 import getTranslation from '../../utils/getTranslation'
+import levelLabel from '../../utils/levelLabel'
 import type { Project } from '../../types'
 
 interface ProjectsContainerProps {
@@ -15,7 +16,7 @@ function ProjectsContainer({
   loading = false,
   error = null,
 }: ProjectsContainerProps) {
-  const { locale } = useLanguage()
+  const { locale, translate } = useLanguage()
 
   return (
     <AsyncCollection items={projects} loading={loading} error={error} emptyKey='state.no-projects'>
@@ -26,7 +27,9 @@ function ProjectsContainer({
             title={translation.title}
             description={translation.description ?? ''}
             year={project.year}
+            isMain={project.is_main}
             difficulty={project.difficulty_level?.name ?? ''}
+            difficultyLabel={levelLabel(translate, project.difficulty_level?.name ?? '')}
             type={project.project_type?.name ?? ''}
             tags={project.tags}
             image={project.image_url}
