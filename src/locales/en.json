@@ -6,7 +6,6 @@
     "how": "How I work",
     "learning": "Learning",
     "contact": "Contact",
-    "sections": "Sections",
     "language": "Language"
   },
   "hero": {
@@ -58,21 +57,8 @@
     "email": "Email"
   },
   "footer": {
-    "title": "Full-stack developer focused on creating functional digital solutions. I combine a solid certified background with the use of AI to solve problems and design interfaces.",
-    "navigation": "Navigation",
-    "about": "About me",
-    "projects": "Projects",
-    "courses": "Courses",
-    "contact": "Contact",
-    "services": "Services",
-    "web-development": "Web Development",
-    "app-development": "Mobile Development",
-    "desktop-development": "Desktop Development",
-    "mentoring": "Mentoring",
-    "time": "Mon - Fri, 2PM - 10PM (GMT-6)",
-    "rights": "All rights reserved.",
-    "privacy": "Privacy Policy",
-    "service": "Terms of Service"
+    "built": "Built with React and FastAPI.",
+    "code": "The code is on GitHub."
   },
   "course-section": {
     "title": "Learning",
@@ -119,12 +105,17 @@
   "state": {
     "error": "The data could not be loaded. Please try again later.",
     "no-projects": "No project matches these filters. Remove one to see more.",
-    "no-courses": "No course matches these filters. Remove one to see more.",
-    "no-certifications": "No certifications found."
+    "no-courses": "No course matches these filters. Remove one to see more."
   },
   "not-found": {
     "title": "Page not found",
     "description": "The page you are looking for does not exist or has been moved.",
     "back": "Back home"
+  },
+  "error-page": {
+    "title": "This page failed to load",
+    "body": "Something broke while this page was loading. Reloading usually fixes it.",
+    "reload": "Reload the page",
+    "home": "Back home"
   }
 }

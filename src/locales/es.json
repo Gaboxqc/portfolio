@@ -6,7 +6,6 @@
     "how": "Cómo trabajo",
     "learning": "Formación",
     "contact": "Contacto",
-    "sections": "Secciones",
     "language": "Idioma"
   },
   "hero": {
@@ -58,21 +57,8 @@
     "email": "Correo"
   },
   "footer": {
-    "title": "Desarrollador full-stack enfocado en crear soluciones digitales funcionales. Combino una sólida base certificada con el uso de IA para resolver problemas y diseñar interfaces.",
-    "navigation": "Navegación",
-    "about": "Sobre mí",
-    "projects": "Proyectos",
-    "courses": "Cursos",
-    "contact": "Contacto",
-    "services": "Servicios",
-    "web-development": "Desarrollo Web",
-    "app-development": "Desarrollo Móvil",
-    "desktop-development": "Desarrollo de escritorio",
-    "mentoring": "Mentorías",
-    "time": "Lun - Vie, 2PM - 10PM (GMT-6)",
-    "rights": "Todos los derechos reservados.",
-    "privacy": "Política de Privacidad",
-    "service": "Términos de Servicio"
+    "built": "Hecho con React y FastAPI.",
+    "code": "El código está en GitHub."
   },
   "course-section": {
     "title": "Formación",
@@ -119,12 +105,17 @@
   "state": {
     "error": "No se pudieron cargar los datos. Inténtalo de nuevo más tarde.",
     "no-projects": "Ningún proyecto coincide con estos filtros. Quita uno para ver más.",
-    "no-courses": "Ningún curso coincide con estos filtros. Quita uno para ver más.",
-    "no-certifications": "No se encontraron certificaciones."
+    "no-courses": "Ningún curso coincide con estos filtros. Quita uno para ver más."
   },
   "not-found": {
     "title": "Página no encontrada",
     "description": "La página que buscas no existe o fue movida.",
     "back": "Volver al inicio"
+  },
+  "error-page": {
+    "title": "Esta página no se pudo cargar",
+    "body": "Algo falló mientras se cargaba esta página. Recargarla suele solucionarlo.",
+    "reload": "Recargar la página",
+    "home": "Volver al inicio"
   }
 }
