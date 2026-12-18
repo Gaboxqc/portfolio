@@ -75,5 +75,4 @@ export const ADMIN_PATHS = {
   projectTypes: '/portfolio/project-types',
   difficultyLevels: '/portfolio/difficulty-levels',
   languages: '/portfolio/languages',
-  notes: '/portfolio/notes',
 } as const
