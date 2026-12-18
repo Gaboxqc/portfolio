@@ -47,10 +47,15 @@
     "link": "See all courses and certificates"
   },
   "contact": {
-    "title": "Let's build something exceptional together",
-    "subtitle": "I'm available for freelance projects or joining a team full-time",
-    "location": "Location",
-    "conversation": "Start a conversation"
+    "available": "Available for new work",
+    "title": "Have a project or a role in mind?",
+    "lead": "Tell me what you are building. Email is the fastest way to reach me.",
+    "send": "Send an email",
+    "copy": "Copy address",
+    "copied": "Address copied",
+    "location": "Managua, Nicaragua",
+    "hours": "Monday to Friday, 2 to 10 PM (UTC−6)",
+    "email": "Email"
   },
   "footer": {
     "title": "Full-stack developer focused on creating functional digital solutions. I combine a solid certified background with the use of AI to solve problems and design interfaces.",

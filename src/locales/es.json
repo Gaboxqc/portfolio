@@ -47,10 +47,15 @@
     "link": "Ver todos los cursos y certificados"
   },
   "contact": {
-    "title": "Creemos algo excepcional juntos",
-    "subtitle": "Estoy disponible para proyectos freelance o integrarme a un equipo a tiempo completo",
-    "location": "Ubicación",
-    "conversation": "Iniciar conversación"
+    "available": "Disponible para nuevos proyectos",
+    "title": "¿Tienes un proyecto o un puesto en mente?",
+    "lead": "Cuéntame qué estás construyendo. El correo es la forma más rápida de contactarme.",
+    "send": "Enviar un correo",
+    "copy": "Copiar dirección",
+    "copied": "Dirección copiada",
+    "location": "Managua, Nicaragua",
+    "hours": "Lunes a viernes, de 2 a 10 p. m. (UTC−6)",
+    "email": "Correo"
   },
   "footer": {
     "title": "Desarrollador full-stack enfocado en crear soluciones digitales funcionales. Combino una sólida base certificada con el uso de IA para resolver problemas y diseñar interfaces.",

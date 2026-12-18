@@ -329,3 +329,36 @@
   color: var(--foreground);
   border-color: var(--foreground);
 }
+
+/* Contact panel */
+.contact-panel {
+  background:
+    radial-gradient(ellipse 70% 90% at 0% 0%, rgb(84 104 255 / 0.18), transparent 60%),
+    radial-gradient(ellipse 60% 80% at 100% 100%, rgb(26 163 209 / 0.14), transparent 60%),
+    var(--card);
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.8);
+}
+
+.availability-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3ee08f;
+  animation: availability-ping 2.4s ease-out infinite;
+}
+
+@keyframes availability-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgb(62 224 143 / 0.6);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px rgb(62 224 143 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .availability-dot {
+    animation: none;
+  }
+}

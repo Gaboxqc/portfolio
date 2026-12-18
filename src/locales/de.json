@@ -47,10 +47,15 @@
     "link": "Alle Kurse und Zertifikate ansehen"
   },
   "contact": {
-    "title": "Lass uns zusammen etwas Großartiges schaffen",
-    "subtitle": "Ich stehe für freiberufliche Projekte zur Verfügung oder bin bereit, mich in ein Team auf Vollzeitbasis zu integrieren",
-    "location": "Standort",
-    "conversation": "Gespräch beginnen"
+    "available": "Verfügbar für neue Projekte",
+    "title": "Sie haben ein Projekt oder eine Stelle im Kopf?",
+    "lead": "Erzählen Sie mir, woran Sie arbeiten. Per E-Mail erreichen Sie mich am schnellsten.",
+    "send": "E-Mail schreiben",
+    "copy": "Adresse kopieren",
+    "copied": "Adresse kopiert",
+    "location": "Managua, Nicaragua",
+    "hours": "Montag bis Freitag, 14 bis 22 Uhr (UTC−6)",
+    "email": "E-Mail"
   },
   "footer": {
     "title": "Full-Stack-Entwickler mit dem Fokus auf funktionale digitale Lösungen. Ich verbinde ein solides zertifiziertes Fundament mit dem Einsatz von KI, um Probleme zu lösen und Interfaces zu gestalten.",
