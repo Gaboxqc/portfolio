@@ -73,9 +73,9 @@ export default function FeaturedProjectsSection() {
         )}
 
         {!loading && !error && (
-          <div className='grid gap-0 lg:grid-cols-[32px_minmax(0,5fr)_minmax(0,7fr)] lg:gap-14'>
-            <div aria-hidden='true' className='sticky top-0 hidden h-screen items-center lg:flex'>
-              <div className='relative h-48 w-1 rounded bg-[#2a3550]'>
+          <div className='grid gap-0 [--first-item:46vh] lg:grid-cols-[32px_minmax(0,5fr)_minmax(0,7fr)] lg:gap-14'>
+            <div aria-hidden='true' className='hidden lg:block'>
+              <div className='sticky top-[calc(50vh-6rem)] mt-[calc(var(--first-item)/2-6rem)] h-48 w-1 rounded bg-[#2a3550]'>
                 <div
                   className='absolute left-0 w-full rounded bg-accent shadow-[0_0_15px_var(--accent)] transition-all duration-500'
                   style={{ height: `${stepPct}%`, top: `${activeIndex * stepPct}%` }}
@@ -83,7 +83,7 @@ export default function FeaturedProjectsSection() {
               </div>
             </div>
 
-            <div className='lg:pb-[6vh]'>
+            <div>
               {projects.map((project, index) => {
                 const { title, description } = getTranslation(project.translations, locale)
                 const active = index === activeIndex
@@ -93,7 +93,7 @@ export default function FeaturedProjectsSection() {
                     ref={(el) => {
                       itemRefs.current[index] = el
                     }}
-                    className={`grid content-center border-t border-border py-10 transition duration-500 first:border-t-0 lg:min-h-[62vh] lg:first:min-h-[46vh] lg:grid-cols-[92px_minmax(0,1fr)] lg:border-t-0 lg:py-0 ${
+                    className={`grid content-center border-t border-border py-10 transition duration-500 first:border-t-0 lg:min-h-[62vh] lg:first:min-h-[var(--first-item)] lg:last:min-h-[var(--first-item)] lg:grid-cols-[92px_minmax(0,1fr)] lg:border-t-0 lg:py-0 ${
                       active ? 'lg:opacity-100' : 'lg:scale-[0.98] lg:opacity-[0.14]'
                     }`}
                   >
@@ -155,8 +155,10 @@ export default function FeaturedProjectsSection() {
               })}
             </div>
 
-            <div aria-hidden='true' className='sticky top-0 hidden h-screen items-center lg:flex'>
-              <div className='relative aspect-[16/11] w-full'>
+            {/* The stage sticks with its centre on the viewport's centre. Its own
+                height is 11/16 of the column width, read through container units. */}
+            <div aria-hidden='true' className='@container hidden lg:block'>
+              <div className='sticky top-[calc(50vh-34.375cqw)] mt-[calc(var(--first-item)/2-34.375cqw)] aspect-[16/11] w-full'>
                 {projects.map((project, index) => (
                   <div
                     key={project.id}
