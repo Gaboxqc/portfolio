@@ -82,3 +82,27 @@ export interface Page<T> {
   items: T[]
   total: number
 }
+
+/** One ping of a project's live link, from the API's demo checks. */
+export interface DemoCheck {
+  checked_at: string
+  ok: boolean
+  /** Null when nothing answered at all (timeout, DNS, refused). */
+  status_code: number | null
+  response_ms: number | null
+  error: string | null
+}
+
+/** A project's live link with its checks from the last day, oldest first. */
+export interface DemoStatus {
+  project_id: number
+  url: string
+  history: DemoCheck[]
+}
+
+export interface Note {
+  id: number
+  text: string
+  done: boolean
+  created_at: string
+}
