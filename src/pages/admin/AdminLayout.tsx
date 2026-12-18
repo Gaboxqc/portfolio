@@ -24,6 +24,8 @@ const SECTIONS = [
   },
   {
     label: 'Tags and lists',
+    // Phones get the short name so all four tabs fit without scrolling.
+    shortLabel: 'Tags',
     to: '/admin/lookups',
     match: (path: string) => path.startsWith('/admin/lookups'),
   },
@@ -57,7 +59,7 @@ const AdminLayout = () => {
 
           <nav
             aria-label='Admin sections'
-            className='order-3 flex w-full gap-0.5 overflow-x-auto rounded-full border border-primary/16 bg-card/60 p-1 md:order-none md:mx-auto md:w-auto'
+            className='order-3 grid w-full grid-cols-4 gap-0.5 rounded-full border border-primary/16 bg-card/60 p-1 md:order-none md:mx-auto md:flex md:w-auto'
           >
             {SECTIONS.map((section) => {
               const active = section.match(pathname)
@@ -66,11 +68,18 @@ const AdminLayout = () => {
                   key={section.to}
                   to={section.to}
                   aria-current={active ? 'page' : undefined}
-                  className={`rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  className={`rounded-full px-2 py-2 text-center text-sm font-medium whitespace-nowrap transition-colors md:px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                     active ? 'bg-brand text-white' : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
-                  {section.label}
+                  {section.shortLabel ? (
+                    <>
+                      <span className='md:hidden'>{section.shortLabel}</span>
+                      <span className='hidden md:inline'>{section.label}</span>
+                    </>
+                  ) : (
+                    section.label
+                  )}
                 </Link>
               )
             })}
