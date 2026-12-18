@@ -11,7 +11,7 @@ const HomePage = () => {
 
   useDocumentMeta({
     title: translate('hero.subtitle'),
-    description: translate('hero.description'),
+    description: translate('hero.body'),
     path: '/',
   })
 

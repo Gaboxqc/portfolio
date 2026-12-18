@@ -85,9 +85,19 @@ const NavbarSections = ({ pill = false }: NavbarSectionsProps) => {
   }, [active, locale])
 
   // On the home page, scroll in place instead of routing, so clicking the
-  // tab of the section you are already in still works.
-  const handleClick = (event: MouseEvent<HTMLAnchorElement>, section: string) => {
-    if (!onHome) return
+  // tab of the section you are already in still works. On /projects or
+  // /courses, the tab for that page scrolls it back to the top.
+  const handleClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    section: string,
+    page: string | null,
+  ) => {
+    if (!onHome) {
+      if (page !== pathname) return
+      event.preventDefault()
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
     event.preventDefault()
     if (section === 'top') {
       window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -116,7 +126,7 @@ const NavbarSections = ({ pill = false }: NavbarSectionsProps) => {
           <Link
             key={link.key}
             to={link.section === 'top' ? '/' : `/#${link.section}`}
-            onClick={(event) => handleClick(event, link.section)}
+            onClick={(event) => handleClick(event, link.section, link.page)}
             aria-current={isActive ? 'true' : undefined}
             className={`relative px-2 py-2 text-[13px] font-medium whitespace-nowrap transition-colors duration-300 min-[420px]:px-3 min-[420px]:text-sm md:px-4 md:text-base ${
               isActive ? 'text-white' : 'text-muted-foreground hover:text-foreground'

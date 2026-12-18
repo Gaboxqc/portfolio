@@ -66,19 +66,8 @@ const Navbar = () => {
         )}
       </div>
 
-      <div className={`${isScrolled ? 'hidden' : 'flex'} items-center gap-4 justify-self-end`}>
+      <div className={`${isScrolled ? 'hidden' : 'flex'} items-center justify-self-end`}>
         <LanguageSelector />
-        <a
-          href={'https://assets.gabrielmayorga.dev/portfolio/curriculum.pdf'}
-          download={'Gabriel-Mayorga-CV'}
-          target={'_blank'}
-          rel={'noopener noreferrer'}
-          className={
-            'flex h-10 w-auto cursor-pointer items-center justify-center rounded-lg bg-primary/10 px-4 outline-1 hover:bg-primary/20'
-          }
-        >
-          CV
-        </a>
       </div>
     </nav>
   )

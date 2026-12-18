@@ -10,11 +10,14 @@
     "language": "Idioma"
   },
   "hero": {
-    "available": "Disponible para nuevos proyectos",
-    "subtitle": "Desarrollador de software",
-    "description": "Soy un desarrollador que disfruta aprendiendo a dominar nuevas tecnologías para construir productos digitales útiles. Mis certificaciones son mi base técnica, y uso la IA como aliada para el diseño de interfaces.",
-    "projects": "Ver proyectos",
-    "contact": "Contáctame"
+    "subtitle": "Desarrollador full-stack",
+    "title": "Construyo aplicaciones web que convierten datos desordenados en una respuesta clara.",
+    "body": "Soy Gabriel Mayorga, desarrollador full-stack en Managua, Nicaragua. Trabajo con React, TypeScript y FastAPI, desde el esquema de la base de datos hasta la última pantalla. Disponible para proyectos freelance y puestos remotos a tiempo completo.",
+    "see-work": "Ver mis proyectos",
+    "view-cv": "Ver CV",
+    "email": "Correo",
+    "products": "Mis productos",
+    "site": "Este sitio y su API"
   },
   "about": {
     "title": "Creando soluciones digitales con dedicación",
