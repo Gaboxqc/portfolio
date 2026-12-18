@@ -1,44 +1,25 @@
-import { AnimatePresence, motion } from 'framer-motion'
 import { CloseIcon } from '../../assets/icons/index'
 
 interface ResultsBarProps {
-  count: number
-  label: string
+  /** Already-formatted count, e.g. "3 projects found". */
+  text: string
   clearLabel: string
   onClear: () => void
 }
 
-function ResultsBar({ count, label, clearLabel, onClear }: ResultsBarProps) {
+function ResultsBar({ text, clearLabel, onClear }: ResultsBarProps) {
   return (
-    <motion.div
-      key='results-bar'
-      initial={{ opacity: 0, height: 0 }}
-      animate={{ opacity: 1, height: 'auto' }}
-      exit={{ opacity: 0, height: 0 }}
-      transition={{ duration: 0.3, ease: 'easeOut' }}
-      className='flex h-16 items-center justify-between rounded-xl border bg-card p-4'
-    >
-      <AnimatePresence mode='wait'>
-        <motion.span
-          key={count}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.2 }}
-          className='text-sm text-[#8B9DC3]'
-        >
-          {count} {label}
-        </motion.span>
-      </AnimatePresence>
-
+    <div className='flex items-center justify-between gap-3 rounded-[14px] border border-border bg-card py-2.5 pr-3 pl-4.5 text-sm text-body'>
+      <span aria-live='polite'>{text}</span>
       <button
+        type='button'
         onClick={onClear}
-        className='flex cursor-pointer items-center gap-1 rounded-xl border bg-primary/20 px-4 py-2 text-sm font-normal text-muted-foreground hover:bg-primary/30 hover:text-foreground'
+        className='flex min-h-10 cursor-pointer items-center gap-1 rounded-[10px] border border-border bg-primary/20 px-3.5 text-sm font-normal text-body hover:text-foreground'
       >
-        <CloseIcon className='h-5 w-5' />
+        <CloseIcon className='h-4 w-4' />
         {clearLabel}
       </button>
-    </motion.div>
+    </div>
   )
 }
 

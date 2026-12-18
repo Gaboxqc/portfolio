@@ -69,8 +69,7 @@ const CoursesPage = () => {
         <AnimatePresence mode='wait'>
           {hasActiveFilters && (
             <ResultsBar
-              count={courses.length}
-              label={translate('course-section.founded_projects')}
+              text={`${courses.length} ${translate('course-section.founded_projects')}`}
               clearLabel={translate('course-section.clean_filter')}
               onClear={clearFilters}
             />

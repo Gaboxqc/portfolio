@@ -87,18 +87,25 @@
   },
   "project-section": {
     "title": "Projects",
-    "description": "A comprehensive collection of projects spanning web development, mobile applications, open-source tools, and enterprise solutions.",
-    "type_filter": "Filter by project type",
-    "difficulty_filter": "Filter by difficulty",
-    "tag_filter": "Filter by tag",
-    "founded_projects": "projects found",
-    "clean_filter": "Clear filters",
+    "description": "Everything I have built, from my first HTML page in 2022 to the products I run today.",
     "search": "Search projects",
-    "back": "Back"
+    "difficulty_filter": "Difficulty",
+    "tag_filter": "Technology",
+    "found": "{n} projects found",
+    "found-one": "1 project found",
+    "clear": "Clear filters",
+    "featured": "Featured",
+    "back": "Back",
+    "levels": {
+      "Junior": "Junior",
+      "Intermediate": "Intermediate",
+      "Advanced": "Advanced",
+      "Expert": "Expert"
+    }
   },
   "state": {
     "error": "The data could not be loaded. Please try again later.",
-    "no-projects": "No projects found.",
+    "no-projects": "No project matches these filters. Remove one to see more.",
     "no-courses": "No courses found.",
     "no-certifications": "No certifications found."
   },

@@ -87,18 +87,25 @@
   },
   "project-section": {
     "title": "Projekte",
-    "description": "Eine umfassende Sammlung von Projekten aus den Bereichen Webentwicklung, mobile Apps, Open-Source-Tools und Unternehmenslösungen.",
-    "type_filter": "Nach Projekttyp filtern",
-    "difficulty_filter": "Nach Schwierigkeitsgrad filtern",
-    "tag_filter": "Nach Tag filtern",
-    "founded_projects": "Projekte gefunden",
-    "clean_filter": "Filter löschen",
-    "search": "Projekte suchen",
-    "back": "Zurück"
+    "description": "Alles, was ich gebaut habe, von meiner ersten HTML-Seite 2022 bis zu den Produkten, die ich heute betreibe.",
+    "search": "Projekte durchsuchen",
+    "difficulty_filter": "Schwierigkeit",
+    "tag_filter": "Technologie",
+    "found": "{n} Projekte gefunden",
+    "found-one": "1 Projekt gefunden",
+    "clear": "Filter zurücksetzen",
+    "featured": "Hervorgehoben",
+    "back": "Zurück",
+    "levels": {
+      "Junior": "Einsteiger",
+      "Intermediate": "Mittel",
+      "Advanced": "Fortgeschritten",
+      "Expert": "Experte"
+    }
   },
   "state": {
     "error": "Die Daten konnten nicht geladen werden. Bitte versuche es später erneut.",
-    "no-projects": "Keine Projekte gefunden.",
+    "no-projects": "Kein Projekt passt zu diesen Filtern. Entfernen Sie einen, um mehr zu sehen.",
     "no-courses": "Keine Kurse gefunden.",
     "no-certifications": "Keine Zertifizierungen gefunden."
   },

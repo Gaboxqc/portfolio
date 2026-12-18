@@ -1,5 +1,4 @@
 import { useLocation, useNavigate } from 'react-router'
-import { ArrowIcon } from '../../assets/icons/index'
 
 interface PageHeaderProps {
   backLabel: string
@@ -19,20 +18,22 @@ function PageHeader({ backLabel, title, description }: PageHeaderProps) {
   }
 
   return (
-    <section className='flex flex-col gap-8'>
+    <section className='flex flex-col'>
       <button
         type='button'
         onClick={handleBack}
-        className='group flex w-fit cursor-pointer items-center gap-2 hover:text-accent'
+        className='flex min-h-10 w-fit cursor-pointer items-center gap-2 text-muted-foreground transition-colors hover:text-accent'
       >
-        <ArrowIcon
+        <span
           aria-hidden='true'
-          className='h-5 w-5 rotate-180 text-muted-foreground group-hover:text-accent'
+          className='size-2.25 rotate-45 border-b-2 border-l-2 border-current'
         />
-        <span className='text-muted-foreground group-hover:text-accent'>{backLabel}</span>
+        {backLabel}
       </button>
-      <h1 className='text-5xl md:text-6xl'>{title}</h1>
-      <p className='max-w-4xl text-lg text-muted-foreground'>{description}</p>
+      <h1 className='text-heading mt-5 mb-4 text-[clamp(44px,6vw,64px)] leading-[1.1] font-medium'>
+        {title}
+      </h1>
+      <p className='max-w-[42em] text-lg text-body'>{description}</p>
     </section>
   )
 }
