@@ -75,15 +75,28 @@
     "service": "Términos de Servicio"
   },
   "course-section": {
-    "title": "Cursos y certificaciones",
-    "description": "Un registro completo de mis certificaciones profesionales, validando experiencia en desarrollo, cloud computing, DevOps y seguridad.",
-    "category_filter": "Filtrar por categoría",
-    "tag_filter": "Filtrar por etiqueta",
-    "founded_projects": "proyectos encontrados",
-    "clean_filter": "Limpiar filtros",
-    "main_certification": "Certificaciones principales",
-    "all_courses": "Todos los cursos",
-    "back": "Volver"
+    "title": "Formación",
+    "description": "Todos los cursos y certificados que he completado desde 2022, la mayoría en Platzi. Cada uno enlaza a su diploma.",
+    "certs": "Certificados",
+    "areas": "Por área",
+    "all-areas": "Todos los cursos",
+    "area-note": "Toca un área para filtrar la lista.",
+    "all": "Todos los cursos",
+    "search": "Buscar cursos",
+    "tag_filter": "Tecnología",
+    "found": "{n} cursos encontrados",
+    "found-one": "1 curso encontrado",
+    "clear": "Limpiar filtros",
+    "view": "Ver certificado",
+    "diploma": "Diploma",
+    "year-count": "{n} cursos",
+    "year-count-one": "1 curso",
+    "back": "Volver",
+    "categories": {
+      "Frontend": "Frontend",
+      "Backend": "Backend",
+      "Complementario": "Complementarios"
+    }
   },
   "project-section": {
     "title": "Proyectos",
@@ -106,7 +119,7 @@
   "state": {
     "error": "No se pudieron cargar los datos. Inténtalo de nuevo más tarde.",
     "no-projects": "Ningún proyecto coincide con estos filtros. Quita uno para ver más.",
-    "no-courses": "No se encontraron cursos.",
+    "no-courses": "Ningún curso coincide con estos filtros. Quita uno para ver más.",
     "no-certifications": "No se encontraron certificaciones."
   },
   "not-found": {

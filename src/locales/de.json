@@ -75,15 +75,28 @@
     "service": "Nutzungsbedingungen"
   },
   "course-section": {
-    "title": "Kurse und Zertifikate",
-    "description": "Eine vollständige Übersicht meiner professionellen Zertifizierungen, die meine Expertise in den Bereichen Entwicklung, Cloud Computing, DevOps und Sicherheit belegen.",
-    "category_filter": "Nach Kategorie filtern",
-    "tag_filter": "Nach Tag filtern",
-    "founded_projects": "Projekte gefunden",
-    "clean_filter": "Filter löschen",
-    "main_certification": "Hauptzertifizierungen",
-    "all_courses": "Alle Kurse",
-    "back": "Zurück"
+    "title": "Weiterbildung",
+    "description": "Alle Kurse und Zertifikate, die ich seit 2022 abgeschlossen habe, die meisten bei Platzi. Jeder Eintrag verlinkt auf sein Diplom.",
+    "certs": "Zertifikate",
+    "areas": "Nach Bereich",
+    "all-areas": "Alle Kurse",
+    "area-note": "Tippen Sie auf einen Bereich, um die Liste zu filtern.",
+    "all": "Alle Kurse",
+    "search": "Kurse durchsuchen",
+    "tag_filter": "Technologie",
+    "found": "{n} Kurse gefunden",
+    "found-one": "1 Kurs gefunden",
+    "clear": "Filter zurücksetzen",
+    "view": "Zertifikat ansehen",
+    "diploma": "Diplom",
+    "year-count": "{n} Kurse",
+    "year-count-one": "1 Kurs",
+    "back": "Zurück",
+    "categories": {
+      "Frontend": "Frontend",
+      "Backend": "Backend",
+      "Complementario": "Ergänzend"
+    }
   },
   "project-section": {
     "title": "Projekte",
@@ -106,7 +119,7 @@
   "state": {
     "error": "Die Daten konnten nicht geladen werden. Bitte versuche es später erneut.",
     "no-projects": "Kein Projekt passt zu diesen Filtern. Entfernen Sie einen, um mehr zu sehen.",
-    "no-courses": "Keine Kurse gefunden.",
+    "no-courses": "Kein Kurs passt zu diesen Filtern. Entfernen Sie einen, um mehr zu sehen.",
     "no-certifications": "Keine Zertifizierungen gefunden."
   },
   "not-found": {
