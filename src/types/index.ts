@@ -66,6 +66,8 @@ export interface Project {
   id: number
   year: number
   is_main: boolean
+  /** Lower comes first in lists; ties fall back to id. */
+  position: number
   image_url: string | null
   git_url: string | null
   deploy_url: string | null
