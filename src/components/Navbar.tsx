@@ -40,7 +40,7 @@ const Navbar = () => {
       <div className={`${isScrolled ? ' hidden ' : 'flex'} items-center`}>
         <LogoIcon className={'h-11 w-11'} />
         <Link to={'/'}>
-          <p className={'font-bold'}>{translate('navbar.portfolio')}</p>
+          <p className={'font-bold whitespace-nowrap'}>Gabriel Mayorga</p>
         </Link>
       </div>
 
