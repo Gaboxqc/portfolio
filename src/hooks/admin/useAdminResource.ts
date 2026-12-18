@@ -16,7 +16,6 @@ import type { Page } from '../../types'
 export const adminKeys = {
   list: (path: string, offset: number, limit: number) => ['admin', path, 'list', offset, limit],
   detail: (path: string, id: number | string) => ['admin', path, 'detail', id],
-  every: (path: string) => ['admin', path, 'every'],
   all: (path: string) => ['admin', path],
 }
 
@@ -36,38 +35,6 @@ export const useAdminList = <T>(path: string, offset: number, limit: number) => 
     total: query.data?.total ?? 0,
     loading: query.isLoading,
     fetching: query.isFetching,
-    error: query.error?.message ?? null,
-  }
-}
-
-/** The API's largest accepted page size. */
-const MAX_PAGE = 100
-
-/**
- * Every row of a resource, fetched page by page.
- *
- * For screens that search and filter in the browser, which would otherwise
- * only ever see the first page. Fine at portfolio scale (a few hundred rows).
- */
-export const useAdminAll = <T>(path: string) => {
-  const query = useQuery<T[], Error>({
-    queryKey: adminKeys.every(path),
-    queryFn: async () => {
-      const first = await listResource<T>(path, { offset: 0, limit: MAX_PAGE })
-      const rows = [...first.items]
-      while (rows.length < first.total) {
-        const next = await listResource<T>(path, { offset: rows.length, limit: MAX_PAGE })
-        if (next.items.length === 0) break
-        rows.push(...next.items)
-      }
-      return rows
-    },
-    staleTime: 0,
-  })
-
-  return {
-    items: query.data ?? [],
-    loading: query.isLoading,
     error: query.error?.message ?? null,
   }
 }

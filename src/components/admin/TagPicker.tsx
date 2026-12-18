@@ -28,7 +28,7 @@ const TagPicker = ({ label, available, selected, onToggle }: TagPickerProps) => 
 
       {available.length === 0 ? (
         <p className='text-xs text-muted-foreground/70'>
-          No tags exist yet. Add some under Tags and lists first.
+          No tags exist yet. Create some under Lookups first.
         </p>
       ) : (
         <div className='flex flex-wrap gap-2'>
@@ -40,10 +40,10 @@ const TagPicker = ({ label, available, selected, onToggle }: TagPickerProps) => 
                 type='button'
                 aria-pressed={isSelected}
                 onClick={() => onToggle(tag.id)}
-                className={`min-h-9 cursor-pointer rounded-full border px-3.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                className={`cursor-pointer rounded-xl border px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                   isSelected
-                    ? 'bg-brand border-transparent text-white'
-                    : 'border-primary/22 text-body hover:border-primary/45 hover:text-foreground'
+                    ? 'border-accent/60 bg-primary/20 text-foreground'
+                    : 'border-primary/20 text-muted-foreground hover:border-primary/40'
                 }`}
               >
                 {tag.name}

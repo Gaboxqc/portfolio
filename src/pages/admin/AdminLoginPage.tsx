@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Link, Navigate, useLocation } from 'react-router'
+import { Navigate, useLocation } from 'react-router'
 
 import useAdminAuth from '../../hooks/useAdminAuth'
 import useNoIndex from '../../hooks/useNoIndex'
@@ -42,19 +42,17 @@ const AdminLoginPage = () => {
   }
 
   return (
-    <main className='hero-bg flex min-h-screen items-center justify-center px-4 py-12'>
-      <div className='flex w-full max-w-sm flex-col gap-7'>
-        <div className='flex flex-col gap-3.5'>
+    <main className='flex min-h-screen items-center justify-center px-4'>
+      <div className='w-full max-w-sm rounded-2xl border border-primary/20 bg-card p-8'>
+        <div className='mb-8 flex flex-col items-center gap-3 text-center'>
           <LogoIcon className='h-10 w-10' />
-          <h1 className='text-heading text-3xl leading-tight'>Sign in to edit your portfolio</h1>
-          <p className='text-muted-foreground'>
-            Changes you save show on the site within a minute.
-          </p>
+          <h1 className='text-2xl'>Admin</h1>
+          <p className='text-sm text-muted-foreground'>Sign in to manage portfolio content.</p>
         </div>
 
         <form onSubmit={handleSubmit} className='flex flex-col gap-5' noValidate>
           <div className='flex flex-col gap-2'>
-            <label htmlFor='username' className='text-sm font-normal text-muted-foreground'>
+            <label htmlFor='username' className='text-sm text-muted-foreground'>
               Username
             </label>
             <input
@@ -72,7 +70,7 @@ const AdminLoginPage = () => {
           </div>
 
           <div className='flex flex-col gap-2'>
-            <label htmlFor='password' className='text-sm font-normal text-muted-foreground'>
+            <label htmlFor='password' className='text-sm text-muted-foreground'>
               Password
             </label>
             <input
@@ -98,18 +96,11 @@ const AdminLoginPage = () => {
           <button
             type='submit'
             disabled={submitting || !username || !password}
-            className='bg-brand h-12 cursor-pointer rounded-xl font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50'
+            className='h-11 cursor-pointer rounded-xl bg-linear-to-r from-primary to-accent font-medium text-white disabled:cursor-not-allowed disabled:opacity-50'
           >
             {submitting ? 'Signing in…' : 'Sign in'}
           </button>
         </form>
-
-        <Link
-          to='/'
-          className='w-fit text-sm text-muted-foreground underline hover:text-foreground'
-        >
-          Back to the site
-        </Link>
       </div>
     </main>
   )
