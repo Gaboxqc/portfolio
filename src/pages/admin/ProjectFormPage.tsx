@@ -1,16 +1,21 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 
+import ConfirmDialog from '../../components/admin/ConfirmDialog'
 import { Checkbox, Field, Select, TextInput } from '../../components/admin/FormField'
 import TagPicker from '../../components/admin/TagPicker'
 import TranslationEditor from '../../components/admin/TranslationEditor'
-import { useAdminDetail, useAdminMutations } from '../../hooks/admin/useAdminResource'
+import { useAdminDetail, useAdminList, useAdminMutations } from '../../hooks/admin/useAdminResource'
 import { useLanguages, useLookupOptions } from '../../hooks/admin/useLookupOptions'
 import useNoIndex from '../../hooks/useNoIndex'
 import { errorMessage } from '../../services/adminApi'
 import { ADMIN_PATHS, type ProjectWrite } from '../../services/admin/resources'
 import { syncTranslations, type TranslationDraft } from '../../services/admin/translations'
+import { adminLabel } from '../../utils/adminLabel'
 import { translationDraftsFor } from '../../utils/translationDrafts'
+import de from '../../locales/de.json'
+import en from '../../locales/en.json'
+import es from '../../locales/es.json'
 import type { FilterOption, Language, Project } from '../../types'
 
 const PATH = ADMIN_PATHS.projects
@@ -48,7 +53,18 @@ interface ProjectFormProps {
   projectTypes: FilterOption[]
   difficultyLevels: FilterOption[]
   tags: FilterOption[]
+  /** Featured projects in showcase order, to place this one among them. */
+  lineup: Project[]
 }
+
+/** The public site's own link labels, so the preview reads exactly like the showcase. */
+const LINK_LABELS: Record<string, { open: string; code: string }> = {
+  en: { open: en.projects['open-app'], code: en.projects['read-code'] },
+  es: { open: es.projects['open-app'], code: es.projects['read-code'] },
+  de: { open: de.projects['open-app'], code: de.projects['read-code'] },
+}
+
+const SECTION = 'flex flex-col gap-5 border-t border-primary/14 pt-7'
 
 /**
  * The form itself, mounted only once its data has arrived.
@@ -64,17 +80,36 @@ const ProjectForm = ({
   projectTypes,
   difficultyLevels,
   tags,
+  lineup,
 }: ProjectFormProps) => {
   const navigate = useNavigate()
   const isNew = project === undefined
-  const { create, update } = useAdminMutations<Project, ProjectWrite>(PATH)
+  const { create, update, remove } = useAdminMutations<Project, ProjectWrite>(PATH)
 
-  const [draft, setDraft] = useState<Draft>(() => draftFrom(project))
-  const [translations, setTranslations] = useState<TranslationDraft[]>(() =>
+  const [initialDraft] = useState<Draft>(() => draftFrom(project))
+  const [initialTranslations] = useState<TranslationDraft[]>(() =>
     translationDraftsFor(languages, project?.translations),
+  )
+  const [draft, setDraft] = useState<Draft>(initialDraft)
+  const [translations, setTranslations] = useState<TranslationDraft[]>(initialTranslations)
+  const [activeLanguage, setActiveLanguage] = useState(
+    languages.find((language) => language.code === 'en')?.code ?? languages[0]?.code ?? '',
   )
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
+  const [confirmingDelete, setConfirmingDelete] = useState(false)
+  const [deleteError, setDeleteError] = useState<string | null>(null)
+
+  const dirty =
+    JSON.stringify(draft) !== JSON.stringify(initialDraft) ||
+    JSON.stringify(translations) !== JSON.stringify(initialTranslations)
+
+  const place = lineup.findIndex((entry) => entry.id === project?.id) + 1
+  const preview = translations.find((entry) => entry.language_code === activeLanguage)
+  const previewLabels = LINK_LABELS[activeLanguage] ?? LINK_LABELS.en
+  const previewTags = tags.filter((tag) => draft.tagIds.includes(tag.id))
+  const languageName =
+    languages.find((language) => language.code === activeLanguage)?.name ?? activeLanguage
 
   const updateTranslation = (languageCode: string, patch: Partial<TranslationDraft>) =>
     setTranslations((previous) =>
@@ -91,6 +126,17 @@ const ProjectForm = ({
         : [...previous.tagIds, tagId],
     }))
 
+  const handleDelete = async () => {
+    if (!project) return
+    setDeleteError(null)
+    try {
+      await remove.mutateAsync(project.id)
+      navigate('/admin/projects')
+    } catch (caught) {
+      setDeleteError(errorMessage(caught, 'Could not delete this project.'))
+    }
+  }
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setError(null)
@@ -103,7 +149,10 @@ const ProjectForm = ({
     const payload: ProjectWrite = {
       year: Number(draft.year),
       is_main: draft.isMain,
-      position: Number(draft.position) || 0,
+      // A project that becomes featured here joins the end of the home lineup;
+      // its place among the others is changed on the Projects page.
+      position:
+        draft.isMain && !initialDraft.isMain ? lineup.length + 1 : Number(draft.position) || 0,
       project_type_id: draft.projectTypeId,
       difficulty_level_id: draft.difficultyLevelId,
       image_url: orNull(draft.imageUrl),
@@ -129,151 +178,258 @@ const ProjectForm = ({
     }
   }
 
+  const title = isNew ? 'New project' : adminLabel(project.translations)
+
   return (
-    <form onSubmit={handleSubmit} className='flex max-w-3xl flex-col gap-8'>
-      <div className='flex flex-wrap items-center justify-between gap-4'>
-        <h1 className='text-3xl'>{isNew ? 'New project' : 'Edit project'}</h1>
-        <Link to='/admin/projects' className='text-sm text-muted-foreground hover:text-accent'>
-          Back to projects
+    <form onSubmit={handleSubmit} className='flex flex-col'>
+      <nav aria-label='Breadcrumb' className='text-sm text-muted-foreground'>
+        <Link to='/admin/projects' className='underline hover:text-foreground'>
+          Projects
         </Link>
-      </div>
+        <span aria-hidden='true' className='mx-2'>
+          /
+        </span>
+        <span className='text-foreground'>{title}</span>
+      </nav>
+      <h1 className='mt-2 text-4xl leading-tight'>{title}</h1>
 
-      <div className='grid gap-5 md:grid-cols-2'>
-        <Field label='Year' required>
-          {(fieldId, describedBy) => (
-            <TextInput
-              id={fieldId}
-              describedBy={describedBy}
-              type='number'
-              value={draft.year}
-              onChange={(year) => setDraft({ ...draft, year })}
-              required
+      <div className='mt-7 flex flex-wrap items-start gap-10'>
+        <div className='flex min-w-0 flex-[999_1_560px] flex-col gap-9 pb-10'>
+          <section aria-labelledby='text-heading' className='flex flex-col gap-4'>
+            <h2 id='text-heading' className='text-xl'>
+              Text
+            </h2>
+            <TranslationEditor
+              languages={languages}
+              drafts={translations}
+              onChange={updateTranslation}
+              withDescription
+              active={activeLanguage}
+              onActiveChange={setActiveLanguage}
             />
-          )}
-        </Field>
+          </section>
 
-        <Field label='Project type' required>
-          {(fieldId, describedBy) => (
-            <Select
-              id={fieldId}
-              describedBy={describedBy}
-              value={draft.projectTypeId}
-              onChange={(projectTypeId) => setDraft({ ...draft, projectTypeId })}
-              options={projectTypes}
+          <section aria-labelledby='image-heading' className={SECTION}>
+            <h2 id='image-heading' className='text-xl'>
+              Screenshot
+            </h2>
+            <div className='flex flex-wrap items-start gap-5'>
+              {draft.imageUrl.trim() !== '' ? (
+                <img
+                  src={draft.imageUrl}
+                  alt='Current screenshot'
+                  className='aspect-16/10 w-60 rounded-xl border border-primary/22 object-cover object-top'
+                />
+              ) : (
+                <div className='grid aspect-16/10 w-60 place-items-center rounded-xl border border-dashed border-primary/30 text-sm text-muted-foreground'>
+                  No screenshot yet
+                </div>
+              )}
+              <div className='min-w-0 flex-[1_1_240px]'>
+                <Field
+                  label='Screenshot URL'
+                  hint='Upload to your asset host, then paste the URL here. 1600 px wide works best.'
+                >
+                  {(fieldId, describedBy) => (
+                    <TextInput
+                      id={fieldId}
+                      describedBy={describedBy}
+                      type='url'
+                      value={draft.imageUrl}
+                      onChange={(imageUrl) => setDraft({ ...draft, imageUrl })}
+                      placeholder='https://assets.gabrielmayorga.dev/portfolio/…'
+                    />
+                  )}
+                </Field>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby='details-heading' className={SECTION}>
+            <h2 id='details-heading' className='text-xl'>
+              Links and details
+            </h2>
+            <div className='grid gap-5 md:grid-cols-2'>
+              <Field label='Live site'>
+                {(fieldId, describedBy) => (
+                  <TextInput
+                    id={fieldId}
+                    describedBy={describedBy}
+                    type='url'
+                    value={draft.deployUrl}
+                    onChange={(deployUrl) => setDraft({ ...draft, deployUrl })}
+                  />
+                )}
+              </Field>
+              <Field label='Code on GitHub'>
+                {(fieldId, describedBy) => (
+                  <TextInput
+                    id={fieldId}
+                    describedBy={describedBy}
+                    type='url'
+                    value={draft.gitUrl}
+                    onChange={(gitUrl) => setDraft({ ...draft, gitUrl })}
+                  />
+                )}
+              </Field>
+            </div>
+            <div className='grid gap-5 sm:grid-cols-3'>
+              <Field label='Year' required>
+                {(fieldId, describedBy) => (
+                  <TextInput
+                    id={fieldId}
+                    describedBy={describedBy}
+                    type='number'
+                    value={draft.year}
+                    onChange={(year) => setDraft({ ...draft, year })}
+                    required
+                  />
+                )}
+              </Field>
+              <Field label='Type' required>
+                {(fieldId, describedBy) => (
+                  <Select
+                    id={fieldId}
+                    describedBy={describedBy}
+                    value={draft.projectTypeId}
+                    onChange={(projectTypeId) => setDraft({ ...draft, projectTypeId })}
+                    options={projectTypes}
+                  />
+                )}
+              </Field>
+              <Field label='Difficulty' required>
+                {(fieldId, describedBy) => (
+                  <Select
+                    id={fieldId}
+                    describedBy={describedBy}
+                    value={draft.difficultyLevelId}
+                    onChange={(difficultyLevelId) => setDraft({ ...draft, difficultyLevelId })}
+                    options={difficultyLevels}
+                  />
+                )}
+              </Field>
+            </div>
+            <TagPicker label='Tags' available={tags} selected={draft.tagIds} onToggle={toggleTag} />
+          </section>
+
+          <section aria-labelledby='home-heading' className={SECTION}>
+            <h2 id='home-heading' className='text-xl'>
+              Home page
+            </h2>
+            <Checkbox
+              label='Feature this project in the home showcase'
+              checked={draft.isMain}
+              onChange={(isMain) => setDraft({ ...draft, isMain })}
+              hint={
+                place > 0 && draft.isMain
+                  ? `It is number ${place} of ${lineup.length}. Change the order on the Projects page.`
+                  : draft.isMain
+                    ? `It will join the end of the showcase, as number ${lineup.length + 1}.`
+                    : undefined
+              }
             />
-          )}
-        </Field>
-
-        <Field label='Difficulty level' required>
-          {(fieldId, describedBy) => (
-            <Select
-              id={fieldId}
-              describedBy={describedBy}
-              value={draft.difficultyLevelId}
-              onChange={(difficultyLevelId) => setDraft({ ...draft, difficultyLevelId })}
-              options={difficultyLevels}
-            />
-          )}
-        </Field>
-
-        <Field label='Image URL' hint='Upload to your asset host, then paste the URL here.'>
-          {(fieldId, describedBy) => (
-            <TextInput
-              id={fieldId}
-              describedBy={describedBy}
-              type='url'
-              value={draft.imageUrl}
-              onChange={(imageUrl) => setDraft({ ...draft, imageUrl })}
-              placeholder='https://assets.example.com/project.png'
-            />
-          )}
-        </Field>
-
-        <Field label='Repository URL'>
-          {(fieldId, describedBy) => (
-            <TextInput
-              id={fieldId}
-              describedBy={describedBy}
-              type='url'
-              value={draft.gitUrl}
-              onChange={(gitUrl) => setDraft({ ...draft, gitUrl })}
-            />
-          )}
-        </Field>
-
-        <Field label='Live URL'>
-          {(fieldId, describedBy) => (
-            <TextInput
-              id={fieldId}
-              describedBy={describedBy}
-              type='url'
-              value={draft.deployUrl}
-              onChange={(deployUrl) => setDraft({ ...draft, deployUrl })}
-            />
-          )}
-        </Field>
-
-        <Field label='Order' hint='Lower numbers come first in the featured showcase.'>
-          {(fieldId, describedBy) => (
-            <TextInput
-              id={fieldId}
-              describedBy={describedBy}
-              type='number'
-              value={draft.position}
-              onChange={(position) => setDraft({ ...draft, position })}
-            />
-          )}
-        </Field>
-      </div>
-
-      {draft.imageUrl.trim() !== '' && (
-        <div className='flex flex-col gap-2'>
-          <p className='text-sm text-muted-foreground'>Image preview</p>
-          <img
-            src={draft.imageUrl}
-            alt=''
-            className='max-h-48 w-fit rounded-xl border border-primary/20 object-cover'
-          />
+          </section>
         </div>
-      )}
 
-      <Checkbox
-        label='Featured project'
-        checked={draft.isMain}
-        onChange={(isMain) => setDraft({ ...draft, isMain })}
-        hint='Featured projects appear in the highlighted section on the home page.'
-      />
-
-      <TagPicker label='Tags' available={tags} selected={draft.tagIds} onToggle={toggleTag} />
-
-      <TranslationEditor
-        languages={languages}
-        drafts={translations}
-        onChange={updateTranslation}
-        withDescription
-      />
-
-      {error && (
-        <p role='alert' className='text-sm text-red-400'>
-          {error}
-        </p>
-      )}
-
-      <div className='flex gap-3'>
-        <button
-          type='submit'
-          disabled={saving}
-          className='cursor-pointer rounded-xl bg-linear-to-r from-primary to-accent px-6 py-3 font-medium text-white disabled:opacity-50'
+        <aside
+          aria-label='Preview'
+          className='flex flex-[1_1_360px] flex-col gap-3 lg:sticky lg:top-24'
         >
-          {saving ? 'Saving…' : 'Save project'}
-        </button>
-        <Link
-          to='/admin/projects'
-          className='rounded-xl bg-primary/10 px-6 py-3 outline-1 hover:bg-primary/20'
-        >
-          Cancel
-        </Link>
+          <p className='text-sm text-muted-foreground'>How it looks on the {languageName} site</p>
+          <div className='flex flex-col gap-3 rounded-2xl border border-primary/22 bg-card p-5 shadow-[0_30px_60px_-40px_rgba(0,0,0,0.9)]'>
+            {draft.imageUrl.trim() !== '' && (
+              <img
+                src={draft.imageUrl}
+                alt=''
+                className='aspect-16/10 w-full rounded-xl object-cover object-top'
+              />
+            )}
+            <span className='text-sm text-accent tabular-nums'>{draft.year}</span>
+            <h3 className='text-2xl leading-tight'>
+              {preview?.title.trim() || (
+                <span className='text-muted-foreground'>No title in {languageName}</span>
+              )}
+            </h3>
+            {preview?.description.trim() && (
+              <p className='text-[15px] text-body'>{preview.description}</p>
+            )}
+            {previewTags.length > 0 && (
+              <ul className='flex flex-wrap gap-1.5'>
+                {previewTags.map((tag) => (
+                  <li
+                    key={tag.id}
+                    className='rounded-[10px] border border-border-strong bg-primary/10 px-2.5 py-1 text-[13px] text-body'
+                  >
+                    {tag.name}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {(draft.deployUrl.trim() || draft.gitUrl.trim()) && (
+              <div className='flex flex-wrap gap-5'>
+                {draft.deployUrl.trim() && (
+                  <span className='project-link'>{previewLabels.open}</span>
+                )}
+                {draft.gitUrl.trim() && <span className='project-link'>{previewLabels.code}</span>}
+              </div>
+            )}
+          </div>
+        </aside>
       </div>
+
+      <div className='sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center gap-3 border-t border-primary/16 bg-background/90 px-4 py-3.5 backdrop-blur-md sm:-mx-6 sm:px-6'>
+        <p
+          role='status'
+          className={`hidden text-sm sm:block ${dirty ? 'text-amber-300' : 'text-muted-foreground'}`}
+        >
+          {dirty ? 'You have unsaved changes' : 'No changes yet'}
+        </p>
+        {error && (
+          <p role='alert' className='w-full text-sm text-red-400 sm:order-last'>
+            {error}
+          </p>
+        )}
+        {!isNew && (
+          <button
+            type='button'
+            onClick={() => {
+              setDeleteError(null)
+              setConfirmingDelete(true)
+            }}
+            className='min-h-9 cursor-pointer rounded-lg border border-red-400/35 px-3 text-sm text-red-300 hover:bg-red-400/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
+          >
+            Delete<span className='hidden sm:inline'> project</span>
+          </button>
+        )}
+        <div className='ml-auto flex gap-2'>
+          <Link
+            to='/admin/projects'
+            className='inline-flex min-h-11 items-center rounded-xl px-4 text-body hover:bg-primary/10 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
+          >
+            {dirty ? 'Discard' : 'Back'}
+            <span className='hidden sm:inline'>&nbsp;{dirty ? 'changes' : 'to projects'}</span>
+          </Link>
+          <button
+            type='submit'
+            disabled={saving}
+            className='bg-brand min-h-11 cursor-pointer rounded-xl px-6 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50'
+          >
+            {saving ? 'Saving…' : 'Save project'}
+          </button>
+        </div>
+      </div>
+
+      {!isNew && (
+        <ConfirmDialog
+          open={confirmingDelete}
+          title='Delete this project?'
+          message={`“${title}” will be permanently removed, along with its translations and tag links.`}
+          busy={remove.isPending}
+          error={deleteError}
+          onConfirm={handleDelete}
+          onCancel={() => setConfirmingDelete(false)}
+        />
+      )}
     </form>
   )
 }
@@ -290,6 +446,11 @@ const ProjectFormPage = () => {
   const { options: difficultyLevels } = useLookupOptions(ADMIN_PATHS.difficultyLevels)
   const { options: tags } = useLookupOptions(ADMIN_PATHS.tags)
   const { languages, loading: loadingLanguages } = useLanguages()
+  // Same query as the Projects page, so it is usually already cached.
+  const { items: allProjects } = useAdminList<Project>(PATH, 0, 100)
+  const lineup = allProjects
+    .filter((entry) => entry.is_main)
+    .sort((a, b) => a.position - b.position || a.id - b.id)
 
   if ((!isNew && loading) || loadingLanguages) {
     return <p className='text-muted-foreground'>Loading…</p>
@@ -312,6 +473,7 @@ const ProjectFormPage = () => {
       projectTypes={projectTypes}
       difficultyLevels={difficultyLevels}
       tags={tags}
+      lineup={lineup}
     />
   )
 }
