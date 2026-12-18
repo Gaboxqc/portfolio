@@ -18,6 +18,7 @@ const PATH = ADMIN_PATHS.projects
 interface Draft {
   year: string
   isMain: boolean
+  position: string
   projectTypeId: number | ''
   difficultyLevelId: number | ''
   imageUrl: string
@@ -32,6 +33,7 @@ const orNull = (value: string) => (value.trim() === '' ? null : value.trim())
 const draftFrom = (project: Project | undefined): Draft => ({
   year: String(project?.year ?? new Date().getFullYear()),
   isMain: project?.is_main ?? false,
+  position: String(project?.position ?? 0),
   projectTypeId: project?.project_type?.id ?? '',
   difficultyLevelId: project?.difficulty_level?.id ?? '',
   imageUrl: project?.image_url ?? '',
@@ -101,6 +103,7 @@ const ProjectForm = ({
     const payload: ProjectWrite = {
       year: Number(draft.year),
       is_main: draft.isMain,
+      position: Number(draft.position) || 0,
       project_type_id: draft.projectTypeId,
       difficulty_level_id: draft.difficultyLevelId,
       image_url: orNull(draft.imageUrl),
@@ -206,6 +209,18 @@ const ProjectForm = ({
               type='url'
               value={draft.deployUrl}
               onChange={(deployUrl) => setDraft({ ...draft, deployUrl })}
+            />
+          )}
+        </Field>
+
+        <Field label='Order' hint='Lower numbers come first in the featured showcase.'>
+          {(fieldId, describedBy) => (
+            <TextInput
+              id={fieldId}
+              describedBy={describedBy}
+              type='number'
+              value={draft.position}
+              onChange={(position) => setDraft({ ...draft, position })}
             />
           )}
         </Field>

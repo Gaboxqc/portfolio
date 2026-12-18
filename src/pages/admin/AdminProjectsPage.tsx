@@ -22,6 +22,7 @@ const AdminProjectsPage = () => (
         cell: (project) =>
           project.tags.length > 0 ? project.tags.map((tag) => tag.name).join(', ') : '—',
       },
+      { header: 'Order', cell: (project) => project.position },
       {
         header: 'Featured',
         cell: (project) => (project.is_main ? <span className='text-accent'>Featured</span> : '—'),

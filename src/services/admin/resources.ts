@@ -45,6 +45,7 @@ export const deleteResource = (path: string, id: number | string) =>
 export interface ProjectWrite {
   year: number
   is_main: boolean
+  position: number
   project_type_id: number
   difficulty_level_id: number
   image_url: string | null
