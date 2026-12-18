@@ -310,3 +310,22 @@
     padding: 3px 9px;
   }
 }
+
+/* Underlined text links (project links, "See all courses"). */
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--link);
+  border-bottom: 1px solid color-mix(in srgb, var(--link) 40%, transparent);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.project-link:hover {
+  color: var(--foreground);
+  border-color: var(--foreground);
+}

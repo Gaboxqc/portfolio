@@ -19,28 +19,32 @@
     "products": "My products",
     "site": "This site and its API"
   },
-  "about": {
-    "title": "Building digital solutions with dedication",
-    "second-title": "Technologies and Tools",
-    "description": "What I might lack in traditional workplace experience, I make up for with constant study and a real passion for what I do. I enjoy building digital products that run smoothly, always following the best practices I’ve learned and certified. I adapt quickly to any tool",
-    "clean-code": "Clean code",
-    "clean-code-description": "Writing tidy, maintainable, and scalable code is my priority. I believe a solid structure is key for any project to grow without issues.",
-    "ai-interfaces": "AI-Powered Interfaces",
-    "ai-interfaces-description": "I’m not a designer, but I use AI as a helpful tool to generate modern and attractive interfaces, making sure they stay intuitive",
-    "high-performance": "High Performance",
-    "high-performance-description": "I'm big on making programs run fast. I optimize every resource to ensure the software's response is as efficient as possible.",
-    "fast-delivery": "Fast Delivery",
-    "fast-delivery-description": "I work in an organized, agile way. I focus on taking things step-by-step and delivering working results quickly so I can improve along the way."
+  "how": {
+    "title": "How I work",
+    "lead": "The same process on every project, whether it is mine or a client's.",
+    "plan-title": "The plan comes before the code",
+    "plan": "I write down requirements, design and tasks, and we agree on each before I start. Changing a document is cheaper than changing code.",
+    "slice-title": "One working feature at a time",
+    "slice": "Each feature goes through every layer, from the database to the screen, and is tested and working before the next one starts.",
+    "cheap-title": "Cheap to run",
+    "cheap": "I deploy on free plans such as Vercel, Render and Neon, and design around their limits, like servers that sleep when idle.",
+    "ai-title": "AI as a tool, not an author",
+    "ai": "I use AI to move faster on code and design, and I read and test everything it writes before it ships.",
+    "frontend": "Front end",
+    "backend": "Back end",
+    "ops": "Testing and deploy"
   },
   "projects": {
-    "title": "Main Projects",
-    "subtitle": "A look at the technical challenges I’ve solved to put my knowledge into practice and keep learning.",
-    "all-projects": "View all projects"
+    "title": "Selected work",
+    "lead": "Four products I designed, built and deployed on my own, all running today.",
+    "all-projects": "View all projects",
+    "open-app": "Open the app",
+    "read-code": "Read the code"
   },
-  "certifications": {
-    "title": "Certifications",
-    "subtitle": "Validated courses and training that back up my knowledge and technical skills.",
-    "all-courses": "View courses"
+  "learning": {
+    "title": "Always studying",
+    "body": "{n} courses and certificates since 2022, most of them on Platzi. This year I have focused on Python, FastAPI and spoken English.",
+    "link": "See all courses and certificates"
   },
   "contact": {
     "title": "Let's build something exceptional together",

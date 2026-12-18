@@ -1,105 +1,189 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router'
 import useLanguage from '../../hooks/useLanguage'
-import FeaturedProjectCard from '../cards/FeaturedProjectCard'
 import useProjects from '../../hooks/useProjects'
 import getTranslation from '../../utils/getTranslation'
+import type { Project } from '../../types'
+
+interface ShotProps {
+  project: Project
+  title: string
+}
+
+const Shot = ({ project, title }: ShotProps) =>
+  project.image_url ? (
+    <img
+      src={project.image_url}
+      alt={title}
+      loading='lazy'
+      decoding='async'
+      className='w-full rounded-2xl border border-primary/40 bg-black shadow-[0_30px_60px_-30px_rgba(0,212,255,0.35)]'
+    />
+  ) : null
 
 export default function FeaturedProjectsSection() {
   const [activeIndex, setActiveIndex] = useState(0)
-  const sectionRefs = useRef<(Element | null)[]>([])
+  const itemRefs = useRef<(HTMLElement | null)[]>([])
   const { translate, locale } = useLanguage()
   const { projects, loading, error } = useProjects({ isMain: true })
 
+  // The item crossing the middle of the viewport is the active one; it drives
+  // the rail and the sticky screenshot.
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        const visibleSection = entries.find((e) => e.isIntersecting)
-        if (visibleSection) {
-          const index = sectionRefs.current.indexOf(visibleSection.target)
-          if (index !== -1) setActiveIndex(index)
-        }
+        const visible = entries.find((e) => e.isIntersecting)
+        if (!visible) return
+        const index = itemRefs.current.indexOf(visible.target as HTMLElement)
+        if (index !== -1) setActiveIndex(index)
       },
-      {
-        rootMargin: '-49% 0px -49% 0px',
-        threshold: 0,
-      },
+      { rootMargin: '-49% 0px -49% 0px', threshold: 0 },
     )
-
-    sectionRefs.current.forEach((ref) => ref && observer.observe(ref))
+    itemRefs.current.forEach((ref) => ref && observer.observe(ref))
     return () => observer.disconnect()
   }, [projects])
 
   const stepPct = projects.length > 0 ? 100 / projects.length : 0
 
   return (
-    <section id='work' className='container mx-auto flex flex-col items-center px-4 '>
-      <h2 className='bg-linear-to-r from-foreground to-muted-foreground bg-clip-text text-center text-5xl font-bold text-transparent'>
-        {translate('projects.title')}
-      </h2>
-      <p className='my-4 text-center leading-7 text-muted-foreground'>
-        {translate('projects.subtitle')}
-      </p>
-
-      {loading && (
-        <div className='flex w-full flex-col gap-8 py-16'>
-          {[...Array(3)].map((_, i) => (
-            <div key={i} className='h-40 w-full animate-pulse rounded-xl bg-muted-foreground/10' />
-          ))}
+    <section id='work' className='py-14 md:py-20'>
+      <div className='container mx-auto px-6'>
+        <div className='mb-9 grid items-end gap-x-12 gap-y-5 md:grid-cols-2'>
+          <h2 className='text-heading text-[clamp(36px,4.4vw,52px)] leading-[1.1] font-medium'>
+            {translate('projects.title')}
+          </h2>
+          <p className='max-w-[34em] text-body'>{translate('projects.lead')}</p>
         </div>
-      )}
 
-      {error && (
-        <p role='alert' className='p-10 text-center text-red-500'>
-          {translate('state.error')}
-        </p>
-      )}
-
-      {!loading && !error && (
-        <div className='grid w-full max-w-none gap-8 lg:grid-cols-[auto_1fr_2fr] lg:gap-16'>
-          <div className='hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-8 lg:items-center lg:justify-center'>
-            <div className='relative h-48 w-1 rounded-full bg-zinc-600'>
+        {loading && (
+          <div className='flex flex-col gap-8 py-16'>
+            {[...Array(3)].map((_, i) => (
               <div
-                className='absolute left-0 w-full rounded-full bg-accent shadow-[0_0_15px_rgba(139,92,246,0.8)] transition-all duration-500 ease-in-out'
-                style={{ height: `${stepPct}%`, top: `${activeIndex * stepPct}%` }}
+                key={i}
+                className='h-40 w-full animate-pulse rounded-xl bg-muted-foreground/10'
               />
+            ))}
+          </div>
+        )}
+
+        {error && (
+          <p role='alert' className='p-10 text-center text-red-400'>
+            {translate('state.error')}
+          </p>
+        )}
+
+        {!loading && !error && (
+          <div className='grid gap-0 lg:grid-cols-[32px_minmax(0,5fr)_minmax(0,7fr)] lg:gap-14'>
+            <div aria-hidden='true' className='sticky top-0 hidden h-screen items-center lg:flex'>
+              <div className='relative h-48 w-1 rounded bg-[#2a3550]'>
+                <div
+                  className='absolute left-0 w-full rounded bg-accent shadow-[0_0_15px_var(--accent)] transition-all duration-500'
+                  style={{ height: `${stepPct}%`, top: `${activeIndex * stepPct}%` }}
+                />
+              </div>
+            </div>
+
+            <div className='lg:pt-[4vh] lg:pb-[6vh]'>
+              {projects.map((project, index) => {
+                const { title, description } = getTranslation(project.translations, locale)
+                const active = index === activeIndex
+                return (
+                  <article
+                    key={project.id}
+                    ref={(el) => {
+                      itemRefs.current[index] = el
+                    }}
+                    className={`grid content-center border-t border-border py-10 transition duration-500 first:border-t-0 lg:min-h-[62vh] lg:grid-cols-[92px_minmax(0,1fr)] lg:border-t-0 lg:py-0 ${
+                      active ? 'lg:opacity-100' : 'lg:scale-[0.98] lg:opacity-[0.14]'
+                    }`}
+                  >
+                    <span
+                      className={`mb-2.5 text-[34px] leading-none font-bold text-accent transition-colors duration-500 lg:mb-0 lg:text-[56px] ${
+                        active ? '' : 'lg:text-muted-foreground'
+                      }`}
+                    >
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <div className='flex flex-col gap-3.5'>
+                      <span className='text-sm text-accent'>{project.year}</span>
+                      <h3 className='text-[clamp(28px,3vw,38px)] leading-[1.1] font-medium'>
+                        {title}
+                      </h3>
+                      {description && <p className='text-body'>{description}</p>}
+                      {project.tags.length > 0 && (
+                        <ul className='flex flex-wrap gap-1.5'>
+                          {project.tags.map((tag) => (
+                            <li
+                              key={tag.id}
+                              className='rounded-[10px] border border-border-strong bg-primary/10 px-2.5 py-1 text-[13px] text-body'
+                            >
+                              {tag.name}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {(project.deploy_url || project.git_url) && (
+                        <div className='mt-1 flex flex-wrap gap-5'>
+                          {project.deploy_url && (
+                            <a
+                              href={project.deploy_url}
+                              target='_blank'
+                              rel='noopener noreferrer'
+                              className='project-link'
+                            >
+                              {translate('projects.open-app')}
+                            </a>
+                          )}
+                          {project.git_url && (
+                            <a
+                              href={project.git_url}
+                              target='_blank'
+                              rel='noopener noreferrer'
+                              className='project-link'
+                            >
+                              {translate('projects.read-code')}
+                            </a>
+                          )}
+                        </div>
+                      )}
+                      <div className='mt-3.5 lg:hidden'>
+                        <Shot project={project} title={title} />
+                      </div>
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+
+            <div aria-hidden='true' className='sticky top-0 hidden h-screen items-center lg:flex'>
+              <div className='relative aspect-[16/11] w-full'>
+                {projects.map((project, index) => (
+                  <div
+                    key={project.id}
+                    className={`absolute inset-0 flex items-center transition-opacity duration-500 ${
+                      index === activeIndex ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  >
+                    <Shot
+                      project={project}
+                      title={getTranslation(project.translations, locale).title}
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
+        )}
 
-          <div className='flex flex-col py-16 md:py-[25vh]'>
-            {projects.map((project, index) => {
-              const translation = getTranslation(project.translations, locale)
-              return (
-                <FeaturedProjectCard
-                  key={project.id}
-                  ref={(el) => {
-                    sectionRefs.current[index] = el
-                  }}
-                  position={index + 1}
-                  year={project.year}
-                  title={translation.title}
-                  description={translation.description ?? ''}
-                  tags={project.tags}
-                  isActive={activeIndex === index}
-                />
-              )
-            })}
-          </div>
-
-          <div className='hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center lg:justify-center'>
-            <div className='aspect-video w-full overflow-hidden rounded-2xl'>
-              {projects[activeIndex]?.image_url && (
-                <img
-                  src={projects[activeIndex].image_url as string}
-                  alt={getTranslation(projects[activeIndex].translations, locale).title}
-                  loading='lazy'
-                  decoding='async'
-                  className='h-full w-full object-cover object-center transition-all duration-500'
-                />
-              )}
-            </div>
-          </div>
+        <div className='mt-10 flex justify-center lg:mt-0'>
+          <Link
+            to='/projects'
+            className='inline-flex min-h-13 items-center justify-center rounded-xl border border-white/14 bg-white/3 px-7 font-medium transition hover:border-white/28 hover:bg-white/7'
+          >
+            {translate('projects.all-projects')}
+          </Link>
         </div>
-      )}
+      </div>
     </section>
   )
 }

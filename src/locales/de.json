@@ -19,28 +19,32 @@
     "products": "Meine Produkte",
     "site": "Diese Website und ihre API"
   },
-  "about": {
-    "title": "Digitale Lösungen mit vollem Einsatz entwickeln",
-    "second-title": "Technologien und Werkzeuge",
-    "description": "Was mir an traditioneller Berufserfahrung in Unternehmen fehlt, mache ich durch ständiges Lernen und echte Leidenschaft wett. Es macht mir Spaß, digitale Produkte zu bauen, die rund laufen. Dabei wende ich immer die Best Practices an, die ich mir durch Zertifikate erarbeitet habe. Ich passe mich schnell an jedes Tool an.",
-    "clean-code": "Sauberer Code",
-    "clean-code-description": "Strukturierter, wartbarer und skalierbarer Code steht bei mir an erster Stelle. Nur mit einer guten Basis kann ein Projekt problemlos wachsen.",
-    "ai-interfaces": "KI-gestützte Interfaces",
-    "ai-interfaces-description": "Ich bin kein Designer, aber ich nutze KI als praktisches Werkzeug, um moderne und ansprechende Oberflächen zu gestalten, die intuitiv bleiben",
-    "high-performance": "Hohe Performance",
-    "high-performance-description": "Ich lege großen Wert darauf, dass Programme schnell laufen. Ich optimiere jede Ressource, damit die Software so effizient wie möglich reagiert.",
-    "fast-delivery": "Schnelle Umsetzung",
-    "fast-delivery-description": "Ich arbeite organisiert und agil. Mein Fokus liegt darauf, schnell funktionierende Zwischenstände zu liefern, um darauf flexibel aufzubauen."
+  "how": {
+    "title": "Wie ich arbeite",
+    "lead": "Bei jedem Projekt derselbe Ablauf, ob eigenes oder Kundenprojekt.",
+    "plan-title": "Erst der Plan, dann der Code",
+    "plan": "Ich halte Anforderungen, Entwurf und Aufgaben schriftlich fest, und wir stimmen jeden Schritt ab, bevor ich beginne. Ein Dokument zu ändern ist billiger als Code.",
+    "slice-title": "Eine fertige Funktion nach der anderen",
+    "slice": "Jede Funktion durchläuft alle Schichten, von der Datenbank bis zur Oberfläche, und ist getestet und lauffähig, bevor die nächste beginnt.",
+    "cheap-title": "Günstig im Betrieb",
+    "cheap": "Ich veröffentliche auf kostenlosen Plänen wie Vercel, Render und Neon und plane ihre Grenzen ein, etwa Server, die ohne Traffic schlafen.",
+    "ai-title": "KI als Werkzeug, nicht als Autor",
+    "ai": "Ich nutze KI, um bei Code und Design schneller voranzukommen, und lese und teste alles, was sie schreibt, bevor es live geht.",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "ops": "Tests und Deployment"
   },
   "projects": {
-    "title": "Wichtigste Projekte",
-    "subtitle": "Ein Einblick in die technischen Herausforderungen, die ich gelöst habe, um mein Wissen in die Praxis umzusetzen und mich weiterzuentwickeln.",
-    "all-projects": "Alle Projekte anzeigen"
+    "title": "Ausgewählte Projekte",
+    "lead": "Vier Produkte, die ich allein entworfen, entwickelt und veröffentlicht habe. Alle laufen heute.",
+    "all-projects": "Alle Projekte ansehen",
+    "open-app": "App öffnen",
+    "read-code": "Code ansehen"
   },
-  "certifications": {
-    "title": "Zertifizierungen",
-    "subtitle": "Validierte Kurse und Weiterbildungen, die mein Wissen und meine technischen Fähigkeiten belegen.",
-    "all-courses": "Alle anzeigen"
+  "learning": {
+    "title": "Ich lerne ständig weiter",
+    "body": "{n} Kurse und Zertifikate seit 2022, die meisten bei Platzi. Dieses Jahr lag mein Schwerpunkt auf Python, FastAPI und gesprochenem Englisch.",
+    "link": "Alle Kurse und Zertifikate ansehen"
   },
   "contact": {
     "title": "Lass uns zusammen etwas Großartiges schaffen",

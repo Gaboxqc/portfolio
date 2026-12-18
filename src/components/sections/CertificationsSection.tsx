@@ -1,53 +1,64 @@
-import { ArrowIcon } from '../../assets/icons/index'
 import { Link } from 'react-router'
-import CertificationsContainer from '../containers/CertificationsContainer'
 import useLanguage from '../../hooks/useLanguage'
+import useCourses from '../../hooks/useCourses'
 import useCertifications from '../../hooks/useCertifications'
+import getTranslation from '../../utils/getTranslation'
+
+const RECENT_COUNT = 5
 
 function CertificationsSection() {
-  const { translate } = useLanguage()
-  const { certifications, loading, error } = useCertifications({ limit: 4 })
+  const { translate, locale } = useLanguage()
+  // Same queries as the Learning page, so visiting it next is instant.
+  const { courses, loading, error } = useCourses()
+  const { certifications } = useCertifications()
+
+  // The API returns courses oldest first; show the newest ones.
+  const recent = [...courses].sort((a, b) => b.year - a.year || b.id - a.id).slice(0, RECENT_COUNT)
+  const total = courses.length + certifications.length
+
   return (
-    <section
-      id={'learning'}
-      className={'bg-linear-to-b from-primary/5 via-transparent to-accent/5 py-30'}
-    >
-      <div className='container mx-auto flex flex-col items-center py-16'>
-        <h2
-          className={
-            'bg-linear-to-r from-foreground to-muted-foreground bg-clip-text text-center text-5xl leading-16 text-transparent md:mx-4 md:text-left'
-          }
-        >
-          {translate('certifications.title')}
+    <section id={'learning'} className='py-14 md:py-20'>
+      <div className='container mx-auto grid items-start gap-12 px-6 md:grid-cols-2'>
+        <h2 className='text-heading text-[clamp(36px,4.4vw,52px)] leading-[1.1] font-medium'>
+          {translate('learning.title')}
         </h2>
-        <div className='relative flex w-full items-center justify-center md:mx-4'>
-          <p className='mx-4 my-4 text-center leading-7 text-muted-foreground'>
-            {translate('certifications.subtitle')}
-          </p>
-          <Link
-            to='/courses'
-            className='absolute right-0 hidden items-center gap-1 font-normal text-primary hover:text-accent md:flex'
-          >
-            {translate('certifications.all-courses')}
-            <ArrowIcon />
-          </Link>
+
+        <div className='flex flex-col gap-5'>
+          {loading && <div className='h-64 animate-pulse rounded-xl bg-muted-foreground/10' />}
+          {error && (
+            <p role='alert' className='text-red-400'>
+              {translate('state.error')}
+            </p>
+          )}
+          {!loading && !error && (
+            <>
+              <p className='text-lg text-body md:text-[19px]'>
+                {translate('learning.body').replace('{n}', String(total))}
+              </p>
+              <ol>
+                {recent.map((course) => (
+                  <li
+                    key={course.id}
+                    className='flex justify-between gap-4 border-t border-border py-3.5 text-[15px]'
+                  >
+                    <span className='font-medium'>
+                      {getTranslation(course.translations, locale).title}
+                    </span>
+                    <span className='shrink-0 text-muted-foreground'>
+                      {course.academy ? `${course.academy.name}, ` : ''}
+                      {course.year}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+          <div>
+            <Link to='/courses' className='project-link'>
+              {translate('learning.link')}
+            </Link>
+          </div>
         </div>
-        <div className={'my-20 grid w-full grid-cols-1 gap-12 px-4 md:grid-cols-2'}>
-          <CertificationsContainer
-            certifications={certifications}
-            loading={loading}
-            error={error}
-          />
-        </div>
-        <Link
-          to={'/courses'}
-          className={
-            'flex items-center gap-2 self-center rounded-xl bg-primary/20 p-4 outline-1 hover:bg-primary/30 md:hidden'
-          }
-        >
-          {translate('certifications.all-courses')}
-          <ArrowIcon />
-        </Link>
       </div>
     </section>
   )
