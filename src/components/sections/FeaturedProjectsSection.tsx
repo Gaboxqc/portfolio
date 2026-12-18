@@ -48,7 +48,7 @@ export default function FeaturedProjectsSection() {
   return (
     <section id='work' className='py-14 md:py-20'>
       <div className='container mx-auto px-6'>
-        <div className='mb-9 grid items-end gap-x-12 gap-y-5 md:grid-cols-2'>
+        <div className='mb-6 grid items-end gap-x-12 gap-y-5 md:grid-cols-2'>
           <h2 className='text-heading text-[clamp(36px,4.4vw,52px)] leading-[1.1] font-medium'>
             {translate('projects.title')}
           </h2>
@@ -83,7 +83,7 @@ export default function FeaturedProjectsSection() {
               </div>
             </div>
 
-            <div className='lg:pt-[4vh] lg:pb-[6vh]'>
+            <div className='lg:pb-[6vh]'>
               {projects.map((project, index) => {
                 const { title, description } = getTranslation(project.translations, locale)
                 const active = index === activeIndex
@@ -93,7 +93,7 @@ export default function FeaturedProjectsSection() {
                     ref={(el) => {
                       itemRefs.current[index] = el
                     }}
-                    className={`grid content-center border-t border-border py-10 transition duration-500 first:border-t-0 lg:min-h-[62vh] lg:grid-cols-[92px_minmax(0,1fr)] lg:border-t-0 lg:py-0 ${
+                    className={`grid content-center border-t border-border py-10 transition duration-500 first:border-t-0 lg:min-h-[62vh] lg:first:min-h-[46vh] lg:grid-cols-[92px_minmax(0,1fr)] lg:border-t-0 lg:py-0 ${
                       active ? 'lg:opacity-100' : 'lg:scale-[0.98] lg:opacity-[0.14]'
                     }`}
                   >
