@@ -58,7 +58,7 @@ const steps = [
 const stack = [
   { key: 'frontend', items: ['React', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Vite'] },
   { key: 'backend', items: ['Python', 'FastAPI', 'SQLModel', 'PostgreSQL', 'Alembic'] },
-  { key: 'ops', items: ['Vitest', 'pytest', 'GitHub Actions', 'Docker', 'Vercel, Render'] },
+  { key: 'ops', items: ['Vitest', 'pytest', 'GitHub Actions', 'Docker', 'Vercel', 'Render'] },
 ] as const
 
 function AboutSection() {
@@ -170,15 +170,20 @@ function AboutSection() {
           })}
         </ol>
 
-        <div className='mt-16 grid gap-x-14 gap-y-5 md:grid-cols-[5fr_7fr]'>
-          <h3 className='text-[15px] text-muted-foreground'>{translate('how.stack')}</h3>
-          <div className='grid grid-cols-2 gap-6 sm:grid-cols-3'>
+        <div className='mt-12 rounded-[20px] border border-border bg-card/40 p-6 md:p-7'>
+          <h3 className='mb-5 text-lg font-medium'>{translate('how.stack')}</h3>
+          <div className='grid gap-6 md:grid-cols-3 md:gap-0 md:divide-x md:divide-border'>
             {stack.map(({ key, items }) => (
-              <div key={key}>
-                <h4 className='mb-2.5 text-[15px] font-medium'>{translate(`how.${key}`)}</h4>
-                <ul className='text-[15px] leading-[1.9] text-body'>
+              <div key={key} className='md:px-7 md:first:pl-0 md:last:pr-0'>
+                <h4 className='mb-3 text-sm text-muted-foreground'>{translate(`how.${key}`)}</h4>
+                <ul className='flex flex-wrap gap-1.5'>
                   {items.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li
+                      key={item}
+                      className='rounded-lg border border-border-strong bg-primary/8 px-2.5 py-1 text-[13px] text-[#c7d3ee]'
+                    >
+                      {item}
+                    </li>
                   ))}
                 </ul>
               </div>
