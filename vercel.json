@@ -1,7 +1,11 @@
 {
   "rewrites": [
-    { "source": "/vendor", "destination": "https://vendor-kf2h.onrender.com/" },
-    { "source": "/vendor/:path*", "destination": "https://vendor-kf2h.onrender.com/:path*" },
+    {
+      "source": "/vendor/api/:path*",
+      "destination": "https://api.gabrielmayorga.dev/vendor/api/:path*"
+    },
+    { "source": "/vendor", "destination": "https://vendor-rho-liard.vercel.app/" },
+    { "source": "/vendor/:path*", "destination": "https://vendor-rho-liard.vercel.app/:path*" },
     {
       "source": "/gameradar",
       "destination": "https://gameradar-wine.vercel.app/"
