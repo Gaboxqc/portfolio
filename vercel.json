@@ -5,9 +5,14 @@
       "destination": "https://api.gabrielmayorga.dev/vendor/api/:path*"
     },
     { "source": "/vendor", "destination": "https://vendor-rho-liard.vercel.app/" },
+    { "source": "/vendor/", "destination": "https://vendor-rho-liard.vercel.app/" },
     { "source": "/vendor/:path*", "destination": "https://vendor-rho-liard.vercel.app/:path*" },
     {
       "source": "/gameradar",
+      "destination": "https://gameradar-wine.vercel.app/"
+    },
+    {
+      "source": "/gameradar/",
       "destination": "https://gameradar-wine.vercel.app/"
     },
     {
@@ -16,6 +21,10 @@
     },
     {
       "source": "/statpitch",
+      "destination": "https://statpitch-frontend.vercel.app/"
+    },
+    {
+      "source": "/statpitch/",
       "destination": "https://statpitch-frontend.vercel.app/"
     },
     {
