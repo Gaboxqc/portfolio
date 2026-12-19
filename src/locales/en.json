@@ -29,8 +29,8 @@
     "cheap": "Free plans on Vercel, Render and Neon, designed around their limits, such as servers that sleep when idle.",
     "ai-title": "AI, reviewed",
     "ai": "AI helps me move faster. I read and test every line it writes before it ships.",
-    "frontend": "Front end",
-    "backend": "Back end",
+    "frontend": "Frontend",
+    "backend": "Backend",
     "ops": "Testing and deploy",
     "stack": "What I build with",
     "chips": {
@@ -88,8 +88,8 @@
     "year-count-one": "1 course",
     "back": "Back",
     "categories": {
-      "Frontend": "Front end",
-      "Backend": "Back end",
+      "Frontend": "Frontend",
+      "Backend": "Backend",
       "Complementario": "Complementary"
     }
   },
