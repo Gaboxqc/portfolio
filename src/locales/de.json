@@ -20,18 +20,27 @@
   },
   "how": {
     "title": "Wie ich arbeite",
-    "lead": "Bei jedem Projekt derselbe Ablauf, ob eigenes oder Kundenprojekt.",
-    "plan-title": "Erst der Plan, dann der Code",
-    "plan": "Ich halte Anforderungen, Entwurf und Aufgaben schriftlich fest, und wir stimmen jeden Schritt ab, bevor ich beginne. Ein Dokument zu ändern ist günstiger, als Code zu ändern.",
-    "slice-title": "Eine fertige Funktion nach der anderen",
-    "slice": "Jede Funktion durchläuft alle Schichten, von der Datenbank bis zur Oberfläche, und ist getestet und lauffähig, bevor die nächste beginnt.",
-    "cheap-title": "Günstig im Betrieb",
-    "cheap": "Ich veröffentliche auf kostenlosen Plänen wie Vercel, Render und Neon und plane ihre Grenzen ein, etwa Server, die ohne Anfragen in den Ruhezustand gehen.",
-    "ai-title": "KI als Werkzeug, nicht als Autor",
-    "ai": "Ich nutze KI, um bei Code und Design schneller voranzukommen, und lese und teste alles, was sie schreibt, bevor es live geht.",
+    "lead": "Dieselben vier Gewohnheiten bei jedem Projekt, ob eigenes oder Kundenprojekt.",
+    "plan-title": "Erst planen, dann coden",
+    "plan": "Anforderungen, Entwurf und Aufgaben werden schriftlich festgehalten und abgestimmt, bevor ich beginne. Ein Dokument zu ändern ist günstiger, als Code zu ändern.",
+    "slice-title": "Eine Funktion nach der anderen",
+    "slice": "Jede Funktion geht von der Datenbank bis zur Oberfläche, getestet und lauffähig, bevor die nächste beginnt.",
+    "cheap-title": "Kostenlos im Betrieb",
+    "cheap": "Kostenlose Pläne bei Vercel, Render und Neon, ausgelegt auf ihre Grenzen, etwa Server, die ohne Anfragen schlafen.",
+    "ai-title": "KI, geprüft",
+    "ai": "KI hilft mir, schneller voranzukommen. Ich lese und teste jede Zeile, die sie schreibt, bevor sie live geht.",
     "frontend": "Frontend",
     "backend": "Backend",
-    "ops": "Tests und Deployment"
+    "ops": "Tests und Deployment",
+    "stack": "Womit ich baue",
+    "chips": {
+      "database": "Datenbank",
+      "screen": "Oberfläche",
+      "tests": "Tests",
+      "free": "0 $ im Monat",
+      "review": "Code-Review",
+      "merge": "Tests vor dem Merge"
+    }
   },
   "projects": {
     "title": "Ausgewählte Projekte",

@@ -20,18 +20,27 @@
   },
   "how": {
     "title": "How I work",
-    "lead": "The same process on every project, whether it is mine or a client's.",
-    "plan-title": "The plan comes before the code",
-    "plan": "I write down requirements, design and tasks, and we agree on each before I start. Changing a document is cheaper than changing code.",
-    "slice-title": "One working feature at a time",
-    "slice": "Each feature goes through every layer, from the database to the screen, and is tested and working before the next one starts.",
-    "cheap-title": "Cheap to run",
-    "cheap": "I deploy on free plans such as Vercel, Render and Neon, and design around their limits, like servers that sleep when idle.",
-    "ai-title": "AI as a tool, not an author",
-    "ai": "I use AI to move faster on code and design, and I read and test everything it writes before it ships.",
+    "lead": "The same four habits on every project, mine or a client's.",
+    "plan-title": "Plan before code",
+    "plan": "Requirements, design and tasks are written down and agreed before I start. Changing a document is cheaper than changing code.",
+    "slice-title": "One feature at a time",
+    "slice": "Each feature goes from the database to the screen, tested and working, before the next one begins.",
+    "cheap-title": "Free to run",
+    "cheap": "Free plans on Vercel, Render and Neon, designed around their limits, such as servers that sleep when idle.",
+    "ai-title": "AI, reviewed",
+    "ai": "AI helps me move faster. I read and test every line it writes before it ships.",
     "frontend": "Front end",
     "backend": "Back end",
-    "ops": "Testing and deploy"
+    "ops": "Testing and deploy",
+    "stack": "What I build with",
+    "chips": {
+      "database": "Database",
+      "screen": "Screen",
+      "tests": "Tests",
+      "free": "$0 a month",
+      "review": "Code review",
+      "merge": "Tests before merge"
+    }
   },
   "projects": {
     "title": "Selected work",
