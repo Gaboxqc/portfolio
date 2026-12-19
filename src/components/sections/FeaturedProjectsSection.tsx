@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import useLanguage from '../../hooks/useLanguage'
 import useProjects from '../../hooks/useProjects'
@@ -21,26 +21,52 @@ const Shot = ({ project, title }: ShotProps) =>
     />
   ) : null
 
+// Sizes shared by the rail, the items and the sticky stage, in units of the
+// grid's width (cqw). The stage column is 7/12 of what the 32px rail and the
+// two 56px gaps leave, and the screenshot box is 16:11.
+const stageVars = {
+  '--stage-h': 'calc((100cqw - 144px) * 7 / 12 * 11 / 16)',
+  '--end-item': 'max(46vh, var(--stage-h))',
+} as CSSProperties
+
 export default function FeaturedProjectsSection() {
   const [activeIndex, setActiveIndex] = useState(0)
   const itemRefs = useRef<(HTMLElement | null)[]>([])
   const { translate, locale } = useLanguage()
   const { projects, loading, error } = useProjects({ isMain: true })
 
-  // The item crossing the middle of the viewport is the active one; it drives
-  // the rail and the sticky screenshot.
+  // The active item is the one whose centre is nearest the viewport's centre,
+  // so the screenshot changes when the next project's text reaches the middle
+  // rather than when its (taller) box first touches it.
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.find((e) => e.isIntersecting)
-        if (!visible) return
-        const index = itemRefs.current.indexOf(visible.target as HTMLElement)
-        if (index !== -1) setActiveIndex(index)
-      },
-      { rootMargin: '-49% 0px -49% 0px', threshold: 0 },
-    )
-    itemRefs.current.forEach((ref) => ref && observer.observe(ref))
-    return () => observer.disconnect()
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const middle = window.innerHeight / 2
+      let best = -1
+      let bestDistance = Infinity
+      itemRefs.current.forEach((el, index) => {
+        if (!el) return
+        const box = el.getBoundingClientRect()
+        const distance = Math.abs(box.top + box.height / 2 - middle)
+        if (distance < bestDistance) {
+          bestDistance = distance
+          best = index
+        }
+      })
+      if (best !== -1) setActiveIndex(best)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
   }, [projects])
 
   const stepPct = projects.length > 0 ? 100 / projects.length : 0
@@ -48,7 +74,7 @@ export default function FeaturedProjectsSection() {
   return (
     <section id='work' className='py-14 md:py-20'>
       <div className='container mx-auto px-6'>
-        <div className='mb-6 grid items-end gap-x-12 gap-y-5 md:grid-cols-2'>
+        <div className='mb-8 grid items-end lg:mb-12 gap-x-12 gap-y-5 md:grid-cols-2'>
           <h2 className='text-heading text-[clamp(36px,4.4vw,52px)] leading-[1.1] font-medium'>
             {translate('projects.title')}
           </h2>
@@ -73,9 +99,12 @@ export default function FeaturedProjectsSection() {
         )}
 
         {!loading && !error && (
-          <div className='grid gap-0 [--first-item:46vh] lg:grid-cols-[32px_minmax(0,5fr)_minmax(0,7fr)] lg:gap-14'>
+          <div
+            className='@container grid gap-0 lg:grid-cols-[32px_minmax(0,5fr)_minmax(0,7fr)] lg:gap-14'
+            style={stageVars}
+          >
             <div aria-hidden='true' className='hidden lg:block'>
-              <div className='sticky top-[calc(50vh-6rem)] mt-[calc(var(--first-item)/2-6rem)] h-48 w-1 rounded bg-[#2a3550]'>
+              <div className='sticky top-[calc(50vh-6rem)] mt-[calc(var(--end-item)/2-6rem)] h-48 w-1 rounded bg-[#2a3550]'>
                 <div
                   className='absolute left-0 w-full rounded bg-accent shadow-[0_0_15px_var(--accent)] transition-all duration-500'
                   style={{ height: `${stepPct}%`, top: `${activeIndex * stepPct}%` }}
@@ -93,7 +122,7 @@ export default function FeaturedProjectsSection() {
                     ref={(el) => {
                       itemRefs.current[index] = el
                     }}
-                    className={`grid content-center border-t border-border py-10 transition duration-500 first:border-t-0 lg:min-h-[62vh] lg:first:min-h-[var(--first-item)] lg:last:min-h-[var(--first-item)] lg:grid-cols-[92px_minmax(0,1fr)] lg:border-t-0 lg:py-0 ${
+                    className={`grid content-center border-t border-border py-10 transition duration-500 first:border-t-0 lg:min-h-[62vh] lg:first:min-h-[var(--end-item)] lg:last:min-h-[var(--end-item)] lg:grid-cols-[92px_minmax(0,1fr)] lg:border-t-0 lg:py-0 ${
                       active ? 'lg:opacity-100' : 'lg:scale-[0.98] lg:opacity-[0.14]'
                     }`}
                   >
@@ -155,10 +184,10 @@ export default function FeaturedProjectsSection() {
               })}
             </div>
 
-            {/* The stage sticks with its centre on the viewport's centre. Its own
-                height is 11/16 of the column width, read through container units. */}
-            <div aria-hidden='true' className='@container hidden lg:block'>
-              <div className='sticky top-[calc(50vh-34.375cqw)] mt-[calc(var(--first-item)/2-34.375cqw)] aspect-[16/11] w-full'>
+            {/* The stage sticks with its centre on the viewport's centre, and
+                starts and ends level with the first and last project. */}
+            <div aria-hidden='true' className='hidden lg:block'>
+              <div className='sticky top-[calc(50vh-var(--stage-h)/2)] mt-[calc((var(--end-item)-var(--stage-h))/2)] h-(--stage-h) w-full'>
                 {projects.map((project, index) => (
                   <div
                     key={project.id}
