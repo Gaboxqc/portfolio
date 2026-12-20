@@ -33,6 +33,9 @@ const useProjects = ({
       sortedTagIds,
       debouncedSearch,
       limit,
+      // Without this, the home page's main-only list and the Projects page's
+      // full list share one cache entry, and whichever loads first wins.
+      isMain ?? null,
     ],
     queryFn: ({ signal }) =>
       getProjects(
