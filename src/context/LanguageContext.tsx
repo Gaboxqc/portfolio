@@ -50,8 +50,26 @@ interface LanguageProviderProps {
   children: ReactNode
 }
 
+/**
+ * Pre-rendered pages are built in English. The first render has to produce the
+ * same markup as that HTML for React to take it over, so it starts in English
+ * and switches to the visitor's language right after. The server has no
+ * window, and also renders in English.
+ */
+const PRERENDER_LOCALE: Locale = 'en'
+const startsFromPrerender = () =>
+  typeof window === 'undefined' || window.__PRERENDER_STATE__ !== undefined
+
 const LanguageProvider = ({ children }: LanguageProviderProps) => {
-  const [locale, setLocaleState] = useState<Locale>(resolveInitialLocale)
+  const [locale, setLocaleState] = useState<Locale>(() =>
+    startsFromPrerender() ? PRERENDER_LOCALE : resolveInitialLocale(),
+  )
+
+  useEffect(() => {
+    // The second render is the point: hydration must finish in English first.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (startsFromPrerender()) setLocaleState(resolveInitialLocale())
+  }, [])
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next)

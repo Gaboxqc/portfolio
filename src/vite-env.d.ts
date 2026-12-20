@@ -4,6 +4,11 @@ interface ImportMetaEnv {
   readonly VITE_API_URL: string
 }
 
+interface Window {
+  /** React Query cache the page was pre-rendered with, set by scripts/prerender.mjs. */
+  __PRERENDER_STATE__?: import('@tanstack/react-query').DehydratedState
+}
+
 interface ImportMeta {
   readonly env: ImportMetaEnv
 }

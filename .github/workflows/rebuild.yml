@@ -1,0 +1,29 @@
+name: Daily rebuild
+
+# The public pages are pre-rendered with the API's content at build time
+# (scripts/prerender.mjs), so a project or course edited in the dashboard only
+# reaches the HTML that search engines read on the next deploy. Visitors still
+# see edits right away, because the app refetches the data in the browser.
+#
+# Setup: in Vercel, Project Settings > Git > Deploy Hooks, create a hook for
+# the main branch, then save its URL as the repository secret
+# VERCEL_DEPLOY_HOOK_URL. Without the secret this workflow does nothing.
+
+on:
+  schedule:
+    - cron: '0 9 * * *' # 03:00 in Nicaragua
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger a production deploy
+        env:
+          HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK_URL" ]; then
+            echo "::notice::VERCEL_DEPLOY_HOOK_URL is not set; skipping."
+            exit 0
+          fi
+          curl --fail --silent --show-error -X POST "$HOOK_URL"
