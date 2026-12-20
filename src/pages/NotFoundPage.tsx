@@ -1,9 +1,11 @@
 import { Link } from 'react-router'
 import useLanguage from '../hooks/useLanguage'
 import useNoIndex from '../hooks/useNoIndex'
+import useLocalePath from '../hooks/useLocalePath'
 
 const NotFoundPage = () => {
   const { translate } = useLanguage()
+  const localePath = useLocalePath()
 
   // The server already answers 404 for unknown paths, but a client-side
   // navigation to a dead link never reaches the server, so the page says it too.
@@ -15,7 +17,7 @@ const NotFoundPage = () => {
       <h1 className='text-3xl'>{translate('not-found.title')}</h1>
       <p className='max-w-md text-muted-foreground'>{translate('not-found.description')}</p>
       <Link
-        to='/'
+        to={localePath('/')}
         className='rounded-lg bg-linear-to-r from-primary to-accent px-6 py-3 text-white shadow-accent/60 hover:shadow-lg'
       >
         {translate('not-found.back')}

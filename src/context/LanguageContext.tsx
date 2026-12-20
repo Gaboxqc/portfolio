@@ -1,10 +1,12 @@
 import { createContext, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useLocation, useNavigate } from 'react-router'
 
 import es from '../locales/es.json'
 import en from '../locales/en.json'
 import de from '../locales/de.json'
+import { isLocale, localizePath, ROOT_LOCALE, splitLocale, type Locale } from '../i18n/paths'
 
-export type Locale = 'es' | 'en' | 'de'
+export type { Locale } from '../i18n/paths'
 
 type Dictionary = Record<string, unknown>
 
@@ -19,65 +21,81 @@ export const LanguageContext = createContext<LanguageContextValue | undefined>(u
 
 const dictionaries: Record<Locale, Dictionary> = { es, en, de }
 
-const DEFAULT_LOCALE: Locale = 'es'
 const STORAGE_KEY = 'locale'
 
-const isLocale = (value: unknown): value is Locale =>
-  typeof value === 'string' && value in dictionaries
-
-/**
- * Resolves the initial locale: an explicit past choice wins, then the browser's
- * preferred languages, then Spanish. Reading localStorage can throw when the
- * browser blocks storage access, so it is guarded.
- */
-const resolveInitialLocale = (): Locale => {
+/** The language the visitor picked before, if any. Storage access can throw. */
+const readStoredLocale = (): Locale | null => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY)
-    if (isLocale(stored)) return stored
+    return isLocale(stored) ? stored : null
   } catch {
-    // Storage unavailable (private mode, blocked cookies) — fall through.
+    return null
   }
+}
 
+const storeLocale = (locale: Locale) => {
+  try {
+    localStorage.setItem(STORAGE_KEY, locale)
+  } catch {
+    // Persisting is best-effort; the choice still applies for this visit.
+  }
+}
+
+/** The first of the browser's preferred languages that the site has. */
+const browserLocale = (): Locale | null => {
   for (const language of navigator.languages ?? [navigator.language]) {
     const base = language.split('-')[0]
     if (isLocale(base)) return base
   }
-
-  return DEFAULT_LOCALE
+  return null
 }
 
+// The root URLs are English. A visitor who lands there but picked another
+// language before, or whose browser prefers one, is sent to that version once
+// per page load. Search engines crawl in English, so they are never moved.
+let checkedPreference = false
+
 interface LanguageProviderProps {
+  /**
+   * The language in the URL (/es/..., /de/..., or English at the root). The
+   * public pages always pass it, so each URL renders in exactly one language
+   * and the language switch moves between URLs. Without it (the dashboard),
+   * the language comes from the stored choice or the browser.
+   */
+  urlLocale?: Locale
   children: ReactNode
 }
 
-/**
- * Pre-rendered pages are built in English. The first render has to produce the
- * same markup as that HTML for React to take it over, so it starts in English
- * and switches to the visitor's language right after. The server has no
- * window, and also renders in English.
- */
-const PRERENDER_LOCALE: Locale = 'en'
-const startsFromPrerender = () =>
-  typeof window === 'undefined' || window.__PRERENDER_STATE__ !== undefined
+const LanguageProvider = ({ urlLocale, children }: LanguageProviderProps) => {
+  const navigate = useNavigate()
+  const { pathname, search, hash } = useLocation()
+  const [localLocale, setLocalLocale] = useState<Locale>(
+    () => readStoredLocale() ?? browserLocale() ?? ROOT_LOCALE,
+  )
+  const locale = urlLocale ?? localLocale
 
-const LanguageProvider = ({ children }: LanguageProviderProps) => {
-  const [locale, setLocaleState] = useState<Locale>(() =>
-    startsFromPrerender() ? PRERENDER_LOCALE : resolveInitialLocale(),
+  const setLocale = useCallback(
+    (next: Locale) => {
+      storeLocale(next)
+      if (!urlLocale) {
+        setLocalLocale(next)
+        return
+      }
+      const { path } = splitLocale(pathname)
+      navigate(localizePath(`${path}${search}${hash}`, next))
+    },
+    [urlLocale, pathname, search, hash, navigate],
   )
 
   useEffect(() => {
-    // The second render is the point: hydration must finish in English first.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (startsFromPrerender()) setLocaleState(resolveInitialLocale())
-  }, [])
-
-  const setLocale = useCallback((next: Locale) => {
-    setLocaleState(next)
-    try {
-      localStorage.setItem(STORAGE_KEY, next)
-    } catch {
-      // Persisting is best-effort; the choice still applies for this session.
+    if (urlLocale !== ROOT_LOCALE || checkedPreference) return
+    checkedPreference = true
+    const preferred = readStoredLocale() ?? browserLocale()
+    if (preferred && preferred !== ROOT_LOCALE) {
+      navigate(localizePath(`${pathname}${search}${hash}`, preferred), { replace: true })
     }
+    // Only the URL the visitor landed on matters.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   // Keep the document language in sync so screen readers use the right
@@ -88,7 +106,7 @@ const LanguageProvider = ({ children }: LanguageProviderProps) => {
 
   const translate = useCallback(
     (path: string): string => {
-      const directory = dictionaries[locale] ?? dictionaries[DEFAULT_LOCALE]
+      const directory = dictionaries[locale] ?? dictionaries[ROOT_LOCALE]
 
       const value = path.split('.').reduce<unknown>((obj, key) => {
         if (obj && typeof obj === 'object' && key in obj) {

@@ -1,6 +1,8 @@
-import { isRouteErrorResponse, Link, useRouteError } from 'react-router'
+import { isRouteErrorResponse, Link, useLocation, useRouteError } from 'react-router'
 import LanguageProvider from '../context/LanguageContext'
 import UseLanguage from '../hooks/useLanguage'
+import useLocalePath from '../hooks/useLocalePath'
+import { splitLocale } from '../i18n/paths'
 
 /**
  * Route-level error boundary. Rendered instead of the layout when anything in the
@@ -11,6 +13,7 @@ import UseLanguage from '../hooks/useLanguage'
 const ErrorContent = () => {
   const error = useRouteError()
   const { translate } = UseLanguage()
+  const localePath = useLocalePath()
 
   const status = isRouteErrorResponse(error) ? error.status : null
   const detail = isRouteErrorResponse(error)
@@ -34,7 +37,7 @@ const ErrorContent = () => {
           {translate('error-page.reload')}
         </button>
         <Link
-          to='/'
+          to={localePath('/')}
           className='inline-flex min-h-13 items-center justify-center rounded-xl border border-white/14 bg-white/3 px-7 font-medium text-foreground transition hover:border-white/28 hover:bg-white/7'
         >
           {translate('error-page.home')}
@@ -44,10 +47,15 @@ const ErrorContent = () => {
   )
 }
 
-const ErrorPage = () => (
-  <LanguageProvider>
-    <ErrorContent />
-  </LanguageProvider>
-)
+const ErrorPage = () => {
+  // The dashboard's errors land here too; its URLs carry no language prefix,
+  // so they read as English, which is the dashboard's language anyway.
+  const { locale } = splitLocale(useLocation().pathname)
+  return (
+    <LanguageProvider urlLocale={locale}>
+      <ErrorContent />
+    </LanguageProvider>
+  )
+}
 
 export default ErrorPage

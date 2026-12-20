@@ -3,11 +3,13 @@ import useLanguage from '../../hooks/useLanguage'
 import useCourses from '../../hooks/useCourses'
 import useCertifications from '../../hooks/useCertifications'
 import getTranslation from '../../utils/getTranslation'
+import useLocalePath from '../../hooks/useLocalePath'
 
 const RECENT_COUNT = 5
 
 function CertificationsSection() {
   const { translate, locale } = useLanguage()
+  const localePath = useLocalePath()
   // Same queries as the Learning page, so visiting it next is instant.
   const { courses, loading, error } = useCourses()
   const { certifications } = useCertifications()
@@ -54,7 +56,7 @@ function CertificationsSection() {
             </>
           )}
           <div>
-            <Link to='/courses' className='project-link'>
+            <Link to={localePath('/courses')} className='project-link'>
               {translate('learning.link')}
             </Link>
           </div>

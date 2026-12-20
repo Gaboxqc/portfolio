@@ -4,6 +4,7 @@ import useLanguage from '../../hooks/useLanguage'
 import getTranslation from '../../utils/getTranslation'
 import levelLabel from '../../utils/levelLabel'
 import projectSlug from '../../utils/projectSlug'
+import useLocalePath from '../../hooks/useLocalePath'
 import type { Project } from '../../types'
 
 interface ProjectsContainerProps {
@@ -18,6 +19,7 @@ function ProjectsContainer({
   error = null,
 }: ProjectsContainerProps) {
   const { locale, translate } = useLanguage()
+  const localePath = useLocalePath()
 
   return (
     <AsyncCollection items={projects} loading={loading} error={error} emptyKey='state.no-projects'>
@@ -36,7 +38,7 @@ function ProjectsContainer({
             image={project.image_url}
             gitUrl={project.git_url}
             projectUrl={project.deploy_url}
-            detailsUrl={`/projects/${projectSlug(project.translations)}`}
+            detailsUrl={localePath(`/projects/${projectSlug(project.translations)}`)}
           />
         )
       }}

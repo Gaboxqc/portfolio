@@ -4,6 +4,7 @@ import NotFoundPage from './NotFoundPage'
 import useLanguage from '../hooks/useLanguage'
 import useProjects from '../hooks/useProjects'
 import useDocumentMeta from '../hooks/useDocumentMeta'
+import useLocalePath from '../hooks/useLocalePath'
 import getTranslation from '../utils/getTranslation'
 import levelLabel from '../utils/levelLabel'
 import metaDescription from '../utils/metaDescription'
@@ -23,6 +24,7 @@ const ProjectPage = () => {
   const { slug = '' } = useParams()
   const { translate, locale } = useLanguage()
   const { projects, loading, error } = useProjects()
+  const localePath = useLocalePath()
 
   const project = projects.find((p) => projectSlug(p.translations) === slug)
   const translation = getTranslation(project?.translations, locale)
@@ -60,7 +62,7 @@ const ProjectPage = () => {
     <article className='container mx-auto flex flex-col gap-10 px-6 pt-32 pb-28'>
       <PageHeader
         backLabel={translate('project-page.back')}
-        fallbackTo='/projects'
+        fallbackTo={localePath('/projects')}
         title={translation.title}
         description={translation.description ?? ''}
       />
@@ -149,7 +151,7 @@ const ProjectPage = () => {
               return (
                 <li key={other.id}>
                   <Link
-                    to={`/projects/${projectSlug(other.translations)}`}
+                    to={localePath(`/projects/${projectSlug(other.translations)}`)}
                     className='flex h-full flex-col gap-1 rounded-[14px] border border-border-strong bg-card px-4 py-3 transition-colors hover:border-accent/60'
                   >
                     <span className='font-medium'>{otherTranslation.title}</span>

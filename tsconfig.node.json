@@ -20,6 +20,7 @@
     "vite.config.ts",
     "scripts",
     "src/types",
+    "src/i18n",
     "src/utils/projectSlug.ts",
     "src/utils/metaDescription.ts"
   ]
