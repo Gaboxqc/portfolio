@@ -10,6 +10,7 @@ import Layout from './Layout'
 // The filter-heavy routes are split out and fetched on navigation.
 const CoursesPage = lazy(() => import('./pages/CoursesPage'))
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'))
+const ProjectPage = lazy(() => import('./pages/ProjectPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
 // The whole dashboard is lazy, so a public visitor downloads none of it.
@@ -38,6 +39,7 @@ const routes: RouteObject[] = [
       { index: true, element: <HomePage /> },
       { path: 'courses', element: <CoursesPage /> },
       { path: 'projects', element: <ProjectsPage /> },
+      { path: 'projects/:slug', element: <ProjectPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

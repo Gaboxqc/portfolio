@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import useLanguage from '../../hooks/useLanguage'
 import useProjects from '../../hooks/useProjects'
 import getTranslation from '../../utils/getTranslation'
+import projectSlug from '../../utils/projectSlug'
 import type { Project } from '../../types'
 
 interface ShotProps {
@@ -151,30 +152,34 @@ export default function FeaturedProjectsSection() {
                           ))}
                         </ul>
                       )}
-                      {(project.deploy_url || project.git_url) && (
-                        <div className='mt-1 flex flex-wrap gap-5'>
-                          {project.deploy_url && (
-                            <a
-                              href={project.deploy_url}
-                              target='_blank'
-                              rel='noopener noreferrer'
-                              className='project-link'
-                            >
-                              {translate('projects.open-app')}
-                            </a>
-                          )}
-                          {project.git_url && (
-                            <a
-                              href={project.git_url}
-                              target='_blank'
-                              rel='noopener noreferrer'
-                              className='project-link'
-                            >
-                              {translate('projects.read-code')}
-                            </a>
-                          )}
-                        </div>
-                      )}
+                      <div className='mt-1 flex flex-wrap gap-5'>
+                        <Link
+                          to={`/projects/${projectSlug(project.translations)}`}
+                          className='project-link'
+                        >
+                          {translate('project-page.details')}
+                        </Link>
+                        {project.deploy_url && (
+                          <a
+                            href={project.deploy_url}
+                            target='_blank'
+                            rel='noopener noreferrer'
+                            className='project-link'
+                          >
+                            {translate('projects.open-app')}
+                          </a>
+                        )}
+                        {project.git_url && (
+                          <a
+                            href={project.git_url}
+                            target='_blank'
+                            rel='noopener noreferrer'
+                            className='project-link'
+                          >
+                            {translate('projects.read-code')}
+                          </a>
+                        )}
+                      </div>
                       <div className='mt-3.5 lg:hidden'>
                         <Shot project={project} title={title} />
                       </div>

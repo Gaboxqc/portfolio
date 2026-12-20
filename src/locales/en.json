@@ -126,5 +126,11 @@
     "body": "Something broke while this page was loading. Reloading usually fixes it.",
     "reload": "Reload the page",
     "home": "Back home"
+  },
+  "project-page": {
+    "back": "All projects",
+    "built-with": "Built with",
+    "more": "More projects",
+    "details": "Project details"
   }
 }

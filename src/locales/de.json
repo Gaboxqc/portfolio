@@ -126,5 +126,11 @@
     "body": "Beim Laden dieser Seite ist ein Fehler aufgetreten. Neu laden behebt das meistens.",
     "reload": "Seite neu laden",
     "home": "Zurück zur Startseite"
+  },
+  "project-page": {
+    "back": "Alle Projekte",
+    "built-with": "Gebaut mit",
+    "more": "Weitere Projekte",
+    "details": "Projektdetails"
   }
 }

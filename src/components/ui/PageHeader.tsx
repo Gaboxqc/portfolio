@@ -4,16 +4,18 @@ interface PageHeaderProps {
   backLabel: string
   title: string
   description: string
+  /** Where the back button goes when there is no history to go back to. */
+  fallbackTo?: string
 }
 
-function PageHeader({ backLabel, title, description }: PageHeaderProps) {
+function PageHeader({ backLabel, title, description, fallbackTo = '/' }: PageHeaderProps) {
   const navigate = useNavigate()
   const { key } = useLocation()
 
   // 'default' means this is the first entry in the app's history stack (e.g. the
   // visitor landed here directly), so there is nothing to go back to.
   const handleBack = () => {
-    if (key === 'default') navigate('/')
+    if (key === 'default') navigate(fallbackTo)
     else navigate(-1)
   }
 

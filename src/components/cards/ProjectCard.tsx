@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { getDifficultyStyle } from '../../utils/difficultyLevelStyles'
 import useLanguage from '../../hooks/useLanguage'
 import type { Tag } from '../../types'
@@ -14,6 +15,8 @@ interface ProjectCardProps {
   image: string | null
   gitUrl?: string | null
   projectUrl?: string | null
+  /** The project's own page on this site. */
+  detailsUrl?: string
 }
 
 const ProjectCard = ({
@@ -28,6 +31,7 @@ const ProjectCard = ({
   image,
   gitUrl,
   projectUrl,
+  detailsUrl,
 }: ProjectCardProps) => {
   const { translate } = useLanguage()
 
@@ -65,7 +69,15 @@ const ProjectCard = ({
             </span>
           )}
         </div>
-        <h2 className='text-[22px] leading-[1.2] font-medium'>{title}</h2>
+        <h2 className='text-[22px] leading-[1.2] font-medium'>
+          {detailsUrl ? (
+            <Link to={detailsUrl} className='transition-colors hover:text-accent'>
+              {title}
+            </Link>
+          ) : (
+            title
+          )}
+        </h2>
         {description && <p className='text-[15px] text-body'>{description}</p>}
         {tags.length > 0 && (
           <ul className='flex flex-wrap gap-1.5'>

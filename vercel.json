@@ -36,6 +36,7 @@
     { "source": "/umi/:path*", "destination": "https://umi-puce.vercel.app/:path*" },
     { "source": "/", "destination": "/index.html" },
     { "source": "/projects", "destination": "/projects.html" },
+    { "source": "/projects/:slug", "destination": "/projects/:slug.html" },
     { "source": "/courses", "destination": "/courses.html" },
     { "source": "/admin", "destination": "/app.html" },
     { "source": "/admin/:path*", "destination": "/app.html" }
