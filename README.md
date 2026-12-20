@@ -151,7 +151,7 @@ The locale files are in `src/locales/`. If you wanted to add French for example,
 
 It's on Vercel. Connect the repo, it picks up the Vite config automatically. Done.
 
-`npm run build` also pre-renders `/`, `/projects` and `/courses` to static HTML (in English) with the API's content, so search engines and link previews see real pages. The renderer is `src/entry-server.tsx`, built with `vite build --ssr`, and `scripts/prerender.mjs` writes the pages. It needs `VITE_API_URL` at build time; if the API can't be reached, the pages fall back to the plain app shell and the build still succeeds. A scheduled workflow (`.github/workflows/rebuild.yml`) redeploys once a day so the HTML picks up dashboard edits.
+`npm run build` also pre-renders `/`, `/projects` and `/courses` to static HTML (in English) with the API's content, so search engines and link previews see real pages. The renderer is `src/entry-server.tsx`; a plugin in `vite.config.ts` builds it for Node after the browser build and `scripts/prerender.ts` writes the pages, so a plain `vite build` does it too. It needs `VITE_API_URL` at build time; if the API can't be reached, the pages fall back to the plain app shell and the build still succeeds. A scheduled workflow (`.github/workflows/rebuild.yml`) redeploys once a day so the HTML picks up dashboard edits.
 
 ---
 
