@@ -6,4 +6,4 @@ Allow: /
 # something ever links to them.
 Disallow: /admin
 
-Sitemap: https://gabrielmayorga.dev/sitemap.xml
+Sitemap: https://www.gabrielmayorga.dev/sitemap.xml

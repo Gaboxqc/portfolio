@@ -1,8 +1,13 @@
 import { Link } from 'react-router'
 import useLanguage from '../hooks/useLanguage'
+import useNoIndex from '../hooks/useNoIndex'
 
 const NotFoundPage = () => {
   const { translate } = useLanguage()
+
+  // The server already answers 404 for unknown paths, but a client-side
+  // navigation to a dead link never reaches the server, so the page says it too.
+  useNoIndex(`${translate('not-found.title')} — Gabriel Mayorga`)
 
   return (
     <div className='container mx-auto flex min-h-[70vh] flex-col items-center justify-center gap-6 px-4 pt-24 text-center'>

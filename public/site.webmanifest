@@ -1,0 +1,12 @@
+{
+  "name": "Gabriel Mayorga — Full-stack developer",
+  "short_name": "Gabriel Mayorga",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#060C1B",
+  "theme_color": "#060C1B",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -11,6 +11,7 @@ const HomePage = () => {
 
   useDocumentMeta({
     title: translate('hero.subtitle'),
+    fullTitle: `Gabriel Mayorga — ${translate('hero.subtitle')} (React & FastAPI)`,
     description: translate('hero.body'),
     path: '/',
   })
