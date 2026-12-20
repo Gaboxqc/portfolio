@@ -219,7 +219,7 @@
   z-index: 1;
 }
 
-.hero-tile-gameradar {
+.hero-tile-umi {
   right: 0;
   top: 27%;
   width: 60%;
@@ -296,7 +296,7 @@
     display: none;
   }
 
-  .hero-tile-gameradar {
+  .hero-tile-umi {
     top: 36%;
   }
 
