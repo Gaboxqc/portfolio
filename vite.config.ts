@@ -3,6 +3,25 @@ import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import svgr from 'vite-plugin-svgr'
+import type { Plugin } from 'vite'
+
+/**
+ * Writes dist/404.html as a copy of index.html. vercel.json only rewrites the
+ * real routes to index.html, so any other path falls through to this file and
+ * Vercel serves it with a 404 status. The app still boots and the router shows
+ * the not-found page, but search engines no longer see every typo as a page.
+ */
+const notFoundPage = (): Plugin => ({
+  name: 'not-found-page',
+  apply: 'build',
+  // 'post' runs after Vite's HTML plugin has added index.html to the bundle.
+  enforce: 'post',
+  generateBundle(_options, bundle) {
+    const indexHtml = bundle['index.html']
+    if (indexHtml?.type !== 'asset') return
+    this.emitFile({ type: 'asset', fileName: '404.html', source: indexHtml.source })
+  },
+})
 
 export default defineConfig({
   // Resolves the `@/*` alias declared in tsconfig.app.json natively.
@@ -14,6 +33,7 @@ export default defineConfig({
     // keep them out of the tab order. Any icon that carries meaning on its own
     // gets an accessible name from its parent link or button instead.
     svgr({ svgrOptions: { svgProps: { 'aria-hidden': 'true', focusable: 'false' } } }),
+    notFoundPage(),
   ],
   build: {
     rollupOptions: {

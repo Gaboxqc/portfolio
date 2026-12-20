@@ -4,27 +4,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/Logo.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#060C1B" />
 
-    <title>Gabriel Mayorga — Full-stack developer</title>
+    <title>Gabriel Mayorga — Full-stack developer (React &amp; FastAPI)</title>
     <meta
       name="description"
       content="Gabriel Mayorga, full-stack developer. I build web apps with React, TypeScript and FastAPI, from the database to the last screen. Open to freelance and remote work."
     />
     <meta name="author" content="Gabriel Mayorga" />
-    <link rel="canonical" href="https://gabrielmayorga.dev/" />
+    <link rel="canonical" href="https://www.gabrielmayorga.dev/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Gabriel Mayorga" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:url" content="https://gabrielmayorga.dev/" />
+    <meta property="og:url" content="https://www.gabrielmayorga.dev/" />
     <meta property="og:title" content="Gabriel Mayorga — Full-stack developer" />
     <meta
       property="og:description"
       content="Gabriel Mayorga, full-stack developer. I build web apps with React, TypeScript and FastAPI, from the database to the last screen. Open to freelance and remote work."
     />
-    <meta property="og:image" content="https://gabrielmayorga.dev/og-image-2026.png" />
+    <meta property="og:image" content="https://www.gabrielmayorga.dev/og-image-2026.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -39,11 +42,70 @@
       name="twitter:description"
       content="Gabriel Mayorga, full-stack developer. I build web apps with React, TypeScript and FastAPI, from the database to the last screen. Open to freelance and remote work."
     />
-    <meta name="twitter:image" content="https://gabrielmayorga.dev/og-image-2026.png" />
+    <meta name="twitter:image" content="https://www.gabrielmayorga.dev/og-image-2026.png" />
     <meta
       name="twitter:image:alt"
       content="Gabriel Mayorga, full-stack developer: I build web apps that turn messy data into a clear answer."
     />
+
+    <!--
+      Structured data: tells search engines this site is the profile of one
+      person and which other profiles belong to him. It lives in the static HTML
+      so crawlers that do not run JavaScript still read it.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://www.gabrielmayorga.dev/#person",
+            "name": "Gabriel Mayorga",
+            "url": "https://www.gabrielmayorga.dev/",
+            "jobTitle": "Full-stack developer",
+            "description": "Full-stack developer in Managua, Nicaragua, building web apps with React, TypeScript and FastAPI. Open to freelance projects and remote roles.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Managua",
+              "addressCountry": "NI"
+            },
+            "knowsAbout": [
+              "React",
+              "TypeScript",
+              "JavaScript",
+              "Python",
+              "FastAPI",
+              "PostgreSQL",
+              "Tailwind CSS",
+              "Machine learning",
+              "Full-stack web development"
+            ],
+            "knowsLanguage": ["es", "en"],
+            "sameAs": [
+              "https://github.com/Gaboxqc",
+              "https://www.linkedin.com/in/gabriel-mayorga-b36611231",
+              "https://t.me/Gaboxqc"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.gabrielmayorga.dev/#website",
+            "url": "https://www.gabrielmayorga.dev/",
+            "name": "Gabriel Mayorga",
+            "inLanguage": ["en", "es", "de"],
+            "publisher": { "@id": "https://www.gabrielmayorga.dev/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://www.gabrielmayorga.dev/#profile",
+            "url": "https://www.gabrielmayorga.dev/",
+            "name": "Gabriel Mayorga — Full-stack developer",
+            "isPartOf": { "@id": "https://www.gabrielmayorga.dev/#website" },
+            "mainEntity": { "@id": "https://www.gabrielmayorga.dev/#person" }
+          }
+        ]
+      }
+    </script>
 
     <!--
       Loaded here rather than via an @import in CSS: an @import creates a

@@ -4,7 +4,7 @@ This is the code behind my personal portfolio site. I built the whole thing myse
 
 The data isn't hardcoded. Everything you see on the site comes from [a REST API I built separately](https://github.com/Gaboxqc/GaboxAPI), so I can update my projects or add new certifications without ever touching this repo.
 
-🌐 **Take a look:** [gabrielmayorga.dev](https://gabrielmayorga.dev)
+🌐 **Take a look:** [gabrielmayorga.dev](https://www.gabrielmayorga.dev)
 
 ---
 
