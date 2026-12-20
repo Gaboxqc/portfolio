@@ -126,5 +126,11 @@
     "body": "Algo falló mientras se cargaba esta página. Recargarla suele solucionarlo.",
     "reload": "Recargar la página",
     "home": "Volver al inicio"
+  },
+  "project-page": {
+    "back": "Todos los proyectos",
+    "built-with": "Hecho con",
+    "more": "Más proyectos",
+    "details": "Detalles del proyecto"
   }
 }

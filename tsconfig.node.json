@@ -16,5 +16,11 @@
     "strict": true,
     "types": ["node"]
   },
-  "include": ["vite.config.ts", "scripts"]
+  "include": [
+    "vite.config.ts",
+    "scripts",
+    "src/types",
+    "src/utils/projectSlug.ts",
+    "src/utils/metaDescription.ts"
+  ]
 }

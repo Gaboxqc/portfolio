@@ -40,6 +40,7 @@ const prerenderPages = (): Plugin => {
   let root = ''
   let outDir = ''
   let isSsrBuild = false
+  let apiUrl: string | undefined
   return {
     name: 'prerender-pages',
     apply: 'build',
@@ -47,6 +48,7 @@ const prerenderPages = (): Plugin => {
       root = config.root
       outDir = resolve(config.root, config.build.outDir)
       isSsrBuild = Boolean(config.build.ssr)
+      apiUrl = config.env.VITE_API_URL
     },
     async closeBundle() {
       // The nested build below loads this same config; it must not recurse.
@@ -57,7 +59,12 @@ const prerenderPages = (): Plugin => {
         logLevel: 'warn',
         build: { ssr: 'src/entry-server.tsx', outDir: ssrOutDir, emptyOutDir: true },
       })
-      await prerender(outDir, resolve(ssrOutDir, 'entry-server.js'), resolve(root, 'src/locales'))
+      await prerender(
+        outDir,
+        resolve(ssrOutDir, 'entry-server.js'),
+        resolve(root, 'src/locales'),
+        apiUrl,
+      )
     },
   }
 }
