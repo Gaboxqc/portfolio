@@ -4,11 +4,17 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import LanguageProvider from './context/LanguageContext'
 import { useScrollRestoration } from './hooks/useScrollRestoration'
+import type { Locale } from './i18n/paths'
 
-const Layout = () => {
+interface LayoutProps {
+  /** The language of this route tree, from its URL prefix. */
+  locale: Locale
+}
+
+const Layout = ({ locale }: LayoutProps) => {
   useScrollRestoration()
   return (
-    <LanguageProvider>
+    <LanguageProvider urlLocale={locale}>
       <div>
         <header>
           <Navbar />

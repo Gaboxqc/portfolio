@@ -2,6 +2,8 @@ import { useRef, useEffect, useState, type MouseEvent } from 'react'
 import { Link, useLocation } from 'react-router'
 import { motion } from 'framer-motion'
 import useLanguage from '../../hooks/useLanguage'
+import useLocalePath from '../../hooks/useLocalePath'
+import { splitLocale } from '../../i18n/paths'
 
 interface NavbarSectionsProps {
   pill?: boolean
@@ -54,7 +56,9 @@ const useActiveSection = (enabled: boolean): SectionKey => {
 
 const NavbarSections = ({ pill = false }: NavbarSectionsProps) => {
   const { translate, locale } = useLanguage()
-  const { pathname } = useLocation()
+  // Compared against the root paths below, whatever the language prefix.
+  const { path: pathname } = splitLocale(useLocation().pathname)
+  const localePath = useLocalePath()
   const navRef = useRef<HTMLDivElement>(null)
   const [indicator, setIndicator] = useState({ left: 0, width: 0 })
   const [hasMeasured, setHasMeasured] = useState(false)
@@ -125,7 +129,7 @@ const NavbarSections = ({ pill = false }: NavbarSectionsProps) => {
         return (
           <Link
             key={link.key}
-            to={link.section === 'top' ? '/' : `/#${link.section}`}
+            to={localePath(link.section === 'top' ? '/' : `/#${link.section}`)}
             onClick={(event) => handleClick(event, link.section, link.page)}
             aria-current={isActive ? 'true' : undefined}
             className={`relative px-2 py-2 text-[13px] font-medium whitespace-nowrap transition-colors duration-300 min-[420px]:px-3 min-[420px]:text-sm md:px-4 md:text-base ${

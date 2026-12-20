@@ -4,11 +4,13 @@ import { useEffect, useState } from 'react'
 import NavbarSections from './sections/NavbarSections'
 import LanguageSelector from './ui/LanguageSelector'
 import useLanguage from '../hooks/useLanguage'
+import useLocalePath from '../hooks/useLocalePath'
 import { LogoIcon } from '../assets/icons/index'
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false)
   const { translate } = useLanguage()
+  const localePath = useLocalePath()
 
   useEffect(() => {
     let frame = 0
@@ -39,7 +41,7 @@ const Navbar = () => {
     >
       <div className={`${isScrolled ? ' hidden ' : 'flex'} items-center`}>
         <LogoIcon className={'h-11 w-11'} />
-        <Link to={'/'}>
+        <Link to={localePath('/')}>
           <p className={'font-bold whitespace-nowrap'}>Gabriel Mayorga</p>
         </Link>
       </div>

@@ -1,7 +1,9 @@
 import { useEffect } from 'react'
+import useLanguage from './useLanguage'
+import { alternateLinks, SITE_URL } from '../i18n/alternates'
+import { localizePath, OG_LOCALES } from '../i18n/paths'
 
 const SITE_NAME = 'Gabriel Mayorga'
-const SITE_URL = 'https://www.gabrielmayorga.dev'
 
 interface DocumentMeta {
   /** Page title, without the site name suffix. */
@@ -12,7 +14,7 @@ interface DocumentMeta {
    */
   fullTitle?: string
   description: string
-  /** Path this page should be indexed under, e.g. '/projects'. */
+  /** The page's root path, e.g. '/projects'; the language prefix is added here. */
   path: string
 }
 
@@ -26,9 +28,11 @@ const setAttribute = (selector: string, attribute: string, value: string) => {
  * link unfurlers that do not run JavaScript still get sensible defaults.
  */
 function useDocumentMeta({ title, fullTitle: fullTitleOverride, description, path }: DocumentMeta) {
+  const { locale } = useLanguage()
+
   useEffect(() => {
     const fullTitle = fullTitleOverride ?? `${title} — ${SITE_NAME}`
-    const url = `${SITE_URL}${path}`
+    const url = `${SITE_URL}${localizePath(path, locale)}`
 
     document.title = fullTitle
 
@@ -41,7 +45,21 @@ function useDocumentMeta({ title, fullTitle: fullTitleOverride, description, pat
 
     setAttribute('meta[name="twitter:title"]', 'content', fullTitle)
     setAttribute('meta[name="twitter:description"]', 'content', description)
-  }, [title, fullTitleOverride, description, path])
+    setAttribute('meta[property="og:locale"]', 'content', OG_LOCALES[locale])
+
+    // The pre-rendered HTML ships these links; client-side navigation keeps
+    // them pointing at the current page's language versions.
+    document.head
+      .querySelectorAll('link[rel="alternate"][hreflang]')
+      .forEach((link) => link.remove())
+    for (const { hreflang, href } of alternateLinks(path)) {
+      const link = document.createElement('link')
+      link.rel = 'alternate'
+      link.hreflang = hreflang
+      link.href = href
+      document.head.appendChild(link)
+    }
+  }, [title, fullTitleOverride, description, path, locale])
 }
 
 export default useDocumentMeta

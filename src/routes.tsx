@@ -30,18 +30,34 @@ const CredentialFormPage = lazy(() => import('./pages/admin/CredentialFormPage')
  * The route tree, shared by the browser router (main.tsx) and the build-time
  * pre-renderer (entry-server.tsx) so the two cannot drift apart.
  */
+const publicPages = (): RouteObject[] => [
+  { index: true, element: <HomePage /> },
+  { path: 'courses', element: <CoursesPage /> },
+  { path: 'projects', element: <ProjectsPage /> },
+  { path: 'projects/:slug', element: <ProjectPage /> },
+  { path: '*', element: <NotFoundPage /> },
+]
+
 const routes: RouteObject[] = [
+  // The same pages once per language: English at the root, Spanish and German
+  // under /es and /de (see src/i18n/paths.ts). The URL decides the language.
   {
     path: '/',
-    element: <Layout />,
+    element: <Layout locale='en' />,
     errorElement: <ErrorPage />,
-    children: [
-      { index: true, element: <HomePage /> },
-      { path: 'courses', element: <CoursesPage /> },
-      { path: 'projects', element: <ProjectsPage /> },
-      { path: 'projects/:slug', element: <ProjectPage /> },
-      { path: '*', element: <NotFoundPage /> },
-    ],
+    children: publicPages(),
+  },
+  {
+    path: '/es',
+    element: <Layout locale='es' />,
+    errorElement: <ErrorPage />,
+    children: publicPages(),
+  },
+  {
+    path: '/de',
+    element: <Layout locale='de' />,
+    errorElement: <ErrorPage />,
+    children: publicPages(),
   },
   // A sibling of '/' rather than a child, so the dashboard skips the public
   // navbar and footer entirely and is matched ahead of the '*' catch-all above.

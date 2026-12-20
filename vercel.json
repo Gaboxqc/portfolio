@@ -38,6 +38,10 @@
     { "source": "/projects", "destination": "/projects.html" },
     { "source": "/projects/:slug", "destination": "/projects/:slug.html" },
     { "source": "/courses", "destination": "/courses.html" },
+    { "source": "/:lang(es|de)", "destination": "/:lang.html" },
+    { "source": "/:lang(es|de)/projects", "destination": "/:lang/projects.html" },
+    { "source": "/:lang(es|de)/courses", "destination": "/:lang/courses.html" },
+    { "source": "/:lang(es|de)/projects/:slug", "destination": "/:lang/projects/:slug.html" },
     { "source": "/admin", "destination": "/app.html" },
     { "source": "/admin/:path*", "destination": "/app.html" }
   ],

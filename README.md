@@ -143,7 +143,9 @@ The frontend pulls from it with TanStack Query through the hooks in `src/hooks/`
 
 ## Adding a language
 
-The locale files are in `src/locales/`. If you wanted to add French for example, you'd create `fr.json` following the same structure as `en.json`, then register the new option in `LanguageContext.tsx`. That covers the UI strings — for content translations you'd also need to add them on the API side.
+Each language has its own URLs: English at the root (`/projects`), Spanish and German under `/es` and `/de` (`/es/projects`). The URL decides the language; the EN/ES/DE switch moves to the same page in the other language, and a visitor landing on an English URL is sent once to the language they picked before or their browser prefers. Every page lists its translations with `hreflang` links, and each language is pre-rendered.
+
+The locale files are in `src/locales/`. To add French, you'd create `fr.json` following the same structure as `en.json`, add `'fr'` to `LOCALES` and the prefix pattern in `src/i18n/paths.ts`, add its rewrites in `vercel.json` (`/:lang(es|de|fr)...`) and a route tree in `src/routes.tsx`. That covers the UI strings; content translations also need adding on the API side.
 
 ---
 

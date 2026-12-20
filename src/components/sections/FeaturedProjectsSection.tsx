@@ -4,6 +4,7 @@ import useLanguage from '../../hooks/useLanguage'
 import useProjects from '../../hooks/useProjects'
 import getTranslation from '../../utils/getTranslation'
 import projectSlug from '../../utils/projectSlug'
+import useLocalePath from '../../hooks/useLocalePath'
 import type { Project } from '../../types'
 
 interface ShotProps {
@@ -34,6 +35,7 @@ export default function FeaturedProjectsSection() {
   const [activeIndex, setActiveIndex] = useState(0)
   const itemRefs = useRef<(HTMLElement | null)[]>([])
   const { translate, locale } = useLanguage()
+  const localePath = useLocalePath()
   const { projects, loading, error } = useProjects({ isMain: true })
 
   // The active item is the one whose centre is nearest the viewport's centre,
@@ -154,7 +156,7 @@ export default function FeaturedProjectsSection() {
                       )}
                       <div className='mt-1 flex flex-wrap gap-5'>
                         <Link
-                          to={`/projects/${projectSlug(project.translations)}`}
+                          to={localePath(`/projects/${projectSlug(project.translations)}`)}
                           className='project-link'
                         >
                           {translate('project-page.details')}
@@ -213,7 +215,7 @@ export default function FeaturedProjectsSection() {
 
         <div className='mt-10 flex justify-center lg:mt-0'>
           <Link
-            to='/projects'
+            to={localePath('/projects')}
             className='inline-flex min-h-13 items-center justify-center rounded-xl border border-white/14 bg-white/3 px-7 font-medium transition hover:border-white/28 hover:bg-white/7'
           >
             {translate('projects.all-projects')}

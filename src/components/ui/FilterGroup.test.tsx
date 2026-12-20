@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import FilterGroup from '@/components/ui/FilterGroup'
+import { MemoryRouter } from 'react-router'
 import LanguageProvider from '@/context/LanguageContext'
 
 const items = [
@@ -10,15 +11,17 @@ const items = [
 
 const renderGroup = (props: Partial<React.ComponentProps<typeof FilterGroup>> = {}) =>
   render(
-    <LanguageProvider>
-      <FilterGroup
-        label='Filter by type'
-        items={items}
-        selected={[]}
-        onToggle={() => {}}
-        {...props}
-      />
-    </LanguageProvider>,
+    <MemoryRouter>
+      <LanguageProvider>
+        <FilterGroup
+          label='Filter by type'
+          items={items}
+          selected={[]}
+          onToggle={() => {}}
+          {...props}
+        />
+      </LanguageProvider>
+    </MemoryRouter>,
   )
 
 describe('FilterGroup', () => {

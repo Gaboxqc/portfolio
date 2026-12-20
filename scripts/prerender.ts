@@ -14,13 +14,18 @@ import type { DehydratedState } from '@tanstack/react-query'
 import type { Project } from '../src/types'
 import projectSlug from '../src/utils/projectSlug'
 import metaDescription from '../src/utils/metaDescription'
+import { LOCALES, localizePath, OG_LOCALES, type Locale } from '../src/i18n/paths'
+import { alternateLinks } from '../src/i18n/alternates'
 
 const ORIGIN = 'https://www.gabrielmayorga.dev'
 const SITE_NAME = 'Gabriel Mayorga'
 const TIMEOUT_MS = 90_000 // The API can take a while to wake up.
 
 interface Page {
+  /** The page's root path ('/projects'); `url` is the one in its language. */
   path: string
+  locale: Locale
+  url: string
   file: string
   title: string
   description: string
@@ -35,50 +40,60 @@ const APP_PATHS = ['/statpitch', '/vendor', '/umi', '/gameradar']
 
 type Render = (url: string) => Promise<{ html: string; state: DehydratedState }>
 
+type Dictionary = Record<string, Record<string, string>>
+
+/** '/' -> index.html, '/es' -> es.html, '/es/projects/umi' -> es/projects/umi.html */
+const fileFor = (url: string) => (url === '/' ? 'index.html' : `${url.slice(1)}.html`)
+
+const page = (
+  path: string,
+  locale: Locale,
+  fields: Omit<Page, 'path' | 'locale' | 'url' | 'file'>,
+) => {
+  const url = localizePath(path, locale)
+  return { path, locale, url, file: fileFor(url), ...fields }
+}
+
 // Kept in step with the useDocumentMeta calls in src/pages.
-const pagesFrom = (en: Record<string, Record<string, string>>): Page[] => [
-  {
-    path: '/',
-    file: 'index.html',
-    title: `${SITE_NAME} — ${en.hero.subtitle} (React & FastAPI)`,
-    description: en.hero.body,
-  },
-  {
-    path: '/projects',
-    file: 'projects.html',
-    title: `${en['project-section'].title} — ${SITE_NAME}`,
-    description: en['project-section'].description,
-  },
-  {
-    path: '/courses',
-    file: 'courses.html',
-    title: `${en['course-section'].title} — ${SITE_NAME}`,
-    description: en['course-section'].description,
-  },
+const sitePages = (locale: Locale, dict: Dictionary): Page[] => [
+  page('/', locale, {
+    title: `${SITE_NAME} — ${dict.hero.subtitle} (React & FastAPI)`,
+    description: dict.hero.body,
+  }),
+  page('/projects', locale, {
+    title: `${dict['project-section'].title} — ${SITE_NAME}`,
+    description: dict['project-section'].description,
+  }),
+  page('/courses', locale, {
+    title: `${dict['course-section'].title} — ${SITE_NAME}`,
+    description: dict['course-section'].description,
+  }),
 ]
 
-const projectPages = (projects: Project[]): Page[] =>
+const projectPages = (projects: Project[], locale: Locale, dict: Dictionary): Page[] =>
   projects.map((project) => {
-    const en = project.translations.find((t) => t.language_code === 'en') ?? project.translations[0]
+    const translation =
+      project.translations.find((t) => t.language_code === locale) ??
+      project.translations.find((t) => t.language_code === 'en') ??
+      project.translations[0]
     const slug = projectSlug(project.translations)
     const path = `/projects/${slug}`
-    const title = en?.title ?? slug
-    const description = metaDescription(en?.description ?? '')
-    return {
-      path,
-      file: `projects/${slug}.html`,
+    const url = `${ORIGIN}${localizePath(path, locale)}`
+    const title = translation?.title ?? slug
+    return page(path, locale, {
       title: `${title} — ${SITE_NAME}`,
-      description,
+      description: metaDescription(translation?.description ?? ''),
       image: project.image_url ?? undefined,
       structuredData: {
         '@context': 'https://schema.org',
         '@graph': [
           {
             '@type': 'CreativeWork',
-            '@id': `${ORIGIN}${path}#project`,
+            '@id': `${url}#project`,
             name: title,
-            description: en?.description ?? '',
-            url: `${ORIGIN}${path}`,
+            description: translation?.description ?? '',
+            url,
+            inLanguage: locale,
             ...(project.image_url && { image: project.image_url }),
             dateCreated: String(project.year),
             keywords: project.tags.map((tag) => tag.name).join(', '),
@@ -89,14 +104,24 @@ const projectPages = (projects: Project[]): Page[] =>
           {
             '@type': 'BreadcrumbList',
             itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
-              { '@type': 'ListItem', position: 2, name: 'Projects', item: `${ORIGIN}/projects` },
-              { '@type': 'ListItem', position: 3, name: title, item: `${ORIGIN}${path}` },
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: dict.navbar.home,
+                item: `${ORIGIN}${localizePath('/', locale)}`,
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: dict.navbar.projects,
+                item: `${ORIGIN}${localizePath('/projects', locale)}`,
+              },
+              { '@type': 'ListItem', position: 3, name: title, item: url },
             ],
           },
         ],
       },
-    }
+    })
   })
 
 const fetchProjects = async (apiUrl: string | undefined): Promise<Project[]> => {
@@ -124,9 +149,12 @@ const escapeAttr = (value: string) =>
 // JSON inside a <script> must not be able to close the tag early.
 const escapeScript = (value: string) => value.replace(/</g, '\\u003c')
 
-const setMeta = (html: string, { path, title, description, image, structuredData }: Page) => {
-  const url = `${ORIGIN}${path}`
+const setMeta = (html: string, page: Page) => {
+  const { path, locale, title, description, image, structuredData } = page
+  const url = `${ORIGIN}${page.url}`
   const replacements: [RegExp, string][] = [
+    [/<html lang="[^"]*"/, `<html lang="${locale}"`],
+    [/(<meta property="og:locale" content=")[^"]*/, `$1${OG_LOCALES[locale]}`],
     [/<title>[^<]*<\/title>/, `<title>${escapeAttr(title)}</title>`],
     [/(<link rel="canonical" href=")[^"]*/, `$1${url}`],
     [/(<meta property="og:url" content=")[^"]*/, `$1${url}`],
@@ -151,11 +179,16 @@ const setMeta = (html: string, { path, title, description, image, structuredData
     pattern.lastIndex = 0
     return current.replace(pattern, replacement)
   }, html)
-  if (!structuredData) return out
-  return out.replace(
-    '</head>',
-    `  <script type="application/ld+json">${escapeScript(JSON.stringify(structuredData))}</script>\n  </head>`,
-  )
+  const alternates = alternateLinks(path)
+    .map(
+      ({ hreflang, href }) =>
+        `    <link rel="alternate" hreflang="${hreflang}" href="${href}" />\n`,
+    )
+    .join('')
+  const jsonLd = structuredData
+    ? `    <script type="application/ld+json">${escapeScript(JSON.stringify(structuredData))}</script>\n`
+    : ''
+  return out.replace('</head>', `${alternates}${jsonLd}  </head>`)
 }
 
 // Clears its timer either way, so a finished build is not held open by it.
@@ -172,8 +205,8 @@ const withTimeout = async <T>(promise: Promise<T>, ms: number): Promise<T> => {
 }
 
 /**
- * Rewrites index.html, projects.html and courses.html in `distDir` (the
- * browser build). `rendererPath` is the SSR bundle's entry file.
+ * Writes every public page in every language into `distDir` (the browser
+ * build), plus sitemap.xml. `rendererPath` is the SSR bundle's entry file.
  */
 export async function prerender(
   distDir: string,
@@ -181,17 +214,24 @@ export async function prerender(
   localesDir: string,
   apiUrl: string | undefined,
 ) {
-  const en = JSON.parse(await readFile(join(localesDir, 'en.json'), 'utf8'))
-  const pages = pagesFrom(en)
-
   // Without the list there are no project pages this deploy: their URLs fall
   // through to the 404 page until the next successful build.
+  let projects: Project[] = []
   try {
-    pages.push(...projectPages(await fetchProjects(apiUrl)))
+    projects = await fetchProjects(apiUrl)
   } catch (error) {
     console.warn(`prerender: no project pages: ${error instanceof Error ? error.message : error}`)
   }
-  await mkdir(join(distDir, 'projects'), { recursive: true })
+
+  const pages: Page[] = []
+  for (const locale of LOCALES) {
+    const dict = JSON.parse(
+      await readFile(join(localesDir, `${locale}.json`), 'utf8'),
+    ) as Dictionary
+    pages.push(...sitePages(locale, dict), ...projectPages(projects, locale, dict))
+    await mkdir(join(distDir, localizePath('/projects', locale).slice(1)), { recursive: true })
+  }
+
   const { render } = (await import(pathToFileURL(rendererPath).href)) as { render: Render }
 
   const shell = await readFile(join(distDir, 'index.html'), 'utf8')
@@ -202,7 +242,7 @@ export async function prerender(
   for (const page of pages) {
     let html = setMeta(shell, page)
     try {
-      const result = await withTimeout(render(page.path), TIMEOUT_MS)
+      const result = await withTimeout(render(page.url), TIMEOUT_MS)
       html = html
         .replace('<div id="root"></div>', `<div id="root">${result.html}</div>`)
         .replace(
@@ -210,12 +250,12 @@ export async function prerender(
           `  <script>window.__PRERENDER_STATE__=${escapeScript(JSON.stringify(result.state))}</script>\n  </head>`,
         )
       console.log(
-        `prerender: ${page.path} -> ${page.file} (${Math.round(result.html.length / 1024)} KB)`,
+        `prerender: ${page.url} -> ${page.file} (${Math.round(result.html.length / 1024)} KB)`,
       )
     } catch (error) {
       failures++
       console.warn(
-        `prerender: ${page.path} kept the app shell: ${error instanceof Error ? error.message : error}`,
+        `prerender: ${page.url} kept the app shell: ${error instanceof Error ? error.message : error}`,
       )
     }
     await writeFile(join(distDir, page.file), html)
@@ -226,6 +266,6 @@ export async function prerender(
 
   await writeFile(
     join(distDir, 'sitemap.xml'),
-    sitemap([...pages.map((page) => page.path), ...APP_PATHS]),
+    sitemap([...pages.map((page) => page.url), ...APP_PATHS]),
   )
 }
