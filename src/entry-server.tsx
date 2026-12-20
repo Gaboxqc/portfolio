@@ -40,19 +40,29 @@ const renderOnce = async (url: string, queryClient: QueryClient) => {
 export async function render(url: string): Promise<{ html: string; state: DehydratedState }> {
   const queryClient = createQueryClient()
 
-  for (let round = 0; round < MAX_ROUNDS; round++) {
-    const html = await renderOnce(url, queryClient)
-    const missing = queryClient
-      .getQueryCache()
-      .getAll()
-      .filter((query) => query.state.data === undefined)
+  try {
+    for (let round = 0; round < MAX_ROUNDS; round++) {
+      const html = await renderOnce(url, queryClient)
+      const missing = queryClient
+        .getQueryCache()
+        .getAll()
+        .filter((query) => query.state.data === undefined)
 
-    if (missing.length === 0) return { html, state: dehydrate(queryClient) }
+      if (missing.length === 0) return { html, state: dehydrate(queryClient) }
 
-    // Let a failed request fail the page, so the script falls back to the
-    // plain app shell rather than publishing an error message as content.
-    await Promise.all(missing.map((query) => query.fetch()))
+      // Wait for every request to settle (a query still retrying when the
+      // cache is cleared would start a fresh timer afterwards), then let a
+      // failed one fail the page, so it falls back to the plain app shell
+      // rather than publishing an error message as content.
+      const results = await Promise.allSettled(missing.map((query) => query.fetch()))
+      const failed = results.find((result) => result.status === 'rejected')
+      if (failed) throw failed.reason
+    }
+
+    throw new Error(`${url} still had queries without data after ${MAX_ROUNDS} rounds`)
+  } finally {
+    // Each cached query holds a 30-minute garbage-collection timer, which
+    // would keep the build process alive long after the pages are written.
+    queryClient.clear()
   }
-
-  throw new Error(`${url} still had queries without data after ${MAX_ROUNDS} rounds`)
 }

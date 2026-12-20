@@ -1,7 +1,7 @@
 name: Daily rebuild
 
 # The public pages are pre-rendered with the API's content at build time
-# (scripts/prerender.mjs), so a project or course edited in the dashboard only
+# (scripts/prerender.ts), so a project or course edited in the dashboard only
 # reaches the HTML that search engines read on the next deploy. Visitors still
 # see edits right away, because the app refetches the data in the browser.
 #

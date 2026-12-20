@@ -5,7 +5,7 @@ interface ImportMetaEnv {
 }
 
 interface Window {
-  /** React Query cache the page was pre-rendered with, set by scripts/prerender.mjs. */
+  /** React Query cache the page was pre-rendered with, set by scripts/prerender.ts. */
   __PRERENDER_STATE__?: import('@tanstack/react-query').DehydratedState
 }
 

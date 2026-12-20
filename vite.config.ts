@@ -3,25 +3,64 @@ import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import svgr from 'vite-plugin-svgr'
-import type { Plugin } from 'vite'
+import { build, type Plugin } from 'vite'
+import { resolve } from 'node:path'
+import { prerender } from './scripts/prerender'
 
-/**
- * Writes dist/404.html as a copy of index.html. vercel.json only rewrites the
- * real routes to index.html, so any other path falls through to this file and
- * Vercel serves it with a 404 status. The app still boots and the router shows
- * the not-found page, but search engines no longer see every typo as a page.
- */
-const notFoundPage = (): Plugin => ({
-  name: 'not-found-page',
+// Files served from a copy of the app shell (index.html). vercel.json rewrites
+// each real route to its file; any other path falls through to 404.html, which
+// Vercel serves with a 404 status while the app still shows its not-found page.
+// /projects and /courses are then filled in by the pre-render below, and the
+// dashboard keeps the plain shell as app.html, since index.html becomes the
+// pre-rendered home page. Emitting the copies here means every route still
+// has its file even if the pre-render step never runs.
+const SHELL_COPIES = ['404.html', 'app.html', 'projects.html', 'courses.html']
+
+const shellCopies = (): Plugin => ({
+  name: 'shell-copies',
   apply: 'build',
   // 'post' runs after Vite's HTML plugin has added index.html to the bundle.
   enforce: 'post',
   generateBundle(_options, bundle) {
     const indexHtml = bundle['index.html']
     if (indexHtml?.type !== 'asset') return
-    this.emitFile({ type: 'asset', fileName: '404.html', source: indexHtml.source })
+    for (const fileName of SHELL_COPIES) {
+      this.emitFile({ type: 'asset', fileName, source: indexHtml.source })
+    }
   },
 })
+
+/**
+ * After the browser build, builds src/entry-server.tsx for Node and uses it to
+ * write real HTML for the public pages (scripts/prerender.ts). It lives in the
+ * Vite build itself, rather than in an npm script, so it runs whatever build
+ * command the host is set to.
+ */
+const prerenderPages = (): Plugin => {
+  let root = ''
+  let outDir = ''
+  let isSsrBuild = false
+  return {
+    name: 'prerender-pages',
+    apply: 'build',
+    configResolved(config) {
+      root = config.root
+      outDir = resolve(config.root, config.build.outDir)
+      isSsrBuild = Boolean(config.build.ssr)
+    },
+    async closeBundle() {
+      // The nested build below loads this same config; it must not recurse.
+      if (isSsrBuild) return
+      const ssrOutDir = resolve(root, 'dist-ssr')
+      await build({
+        root,
+        logLevel: 'warn',
+        build: { ssr: 'src/entry-server.tsx', outDir: ssrOutDir, emptyOutDir: true },
+      })
+      await prerender(outDir, resolve(ssrOutDir, 'entry-server.js'), resolve(root, 'src/locales'))
+    },
+  }
+}
 
 export default defineConfig({
   // Resolves the `@/*` alias declared in tsconfig.app.json natively.
@@ -33,7 +72,8 @@ export default defineConfig({
     // keep them out of the tab order. Any icon that carries meaning on its own
     // gets an accessible name from its parent link or button instead.
     svgr({ svgrOptions: { svgProps: { 'aria-hidden': 'true', focusable: 'false' } } }),
-    notFoundPage(),
+    shellCopies(),
+    prerenderPages(),
   ],
   build: {
     rollupOptions: {

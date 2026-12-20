@@ -7,7 +7,7 @@ import createQueryClient from './queryClient'
 
 const queryClient = createQueryClient()
 
-// Pages pre-rendered at build time (see scripts/prerender.mjs) ship the API
+// Pages pre-rendered at build time (see scripts/prerender.ts) ship the API
 // data their HTML was made from. Seeding the cache with it means the first
 // render matches the HTML, so React can take it over instead of redrawing.
 const prerenderState = window.__PRERENDER_STATE__
