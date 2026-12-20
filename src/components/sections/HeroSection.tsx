@@ -2,7 +2,7 @@ import type { MouseEvent, ReactNode } from 'react'
 import useLanguage from '../../hooks/useLanguage'
 import { GithubIcon, LinkedInIcon, MailIcon } from '../../assets/icons/index'
 import statpitchShot from '../../assets/hero/statpitch.webp'
-import gameradarShot from '../../assets/hero/gameradar.webp'
+import umiShot from '../../assets/hero/umi.webp'
 import vendorShot from '../../assets/hero/vendor-mobile.webp'
 
 const CV_URL = 'https://assets.gabrielmayorga.dev/portfolio/curriculum.pdf'
@@ -98,8 +98,8 @@ function HeroSection() {
           <Tile className='hero-tile-statpitch' href='/statpitch' label='StatPitch'>
             <img src={statpitchShot} alt='' width={1100} height={687} />
           </Tile>
-          <Tile className='hero-tile-gameradar' href='/gameradar' label='GameRadar'>
-            <img src={gameradarShot} alt='' width={1100} height={687} />
+          <Tile className='hero-tile-umi' href='/umi' label='Umi'>
+            <img src={umiShot} alt='' width={1100} height={688} />
           </Tile>
           <Tile className='hero-tile-vendor' href='/vendor' label='Vendor'>
             <img src={vendorShot} alt='' width={360} height={779} />
