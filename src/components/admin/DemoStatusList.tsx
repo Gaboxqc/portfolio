@@ -4,8 +4,10 @@ import { adminLabel } from '../../utils/adminLabel'
 
 /** Slower than this and a visitor has probably given up. */
 const SLOW_MS = 5000
-/** How many recent checks the little bar chart shows. */
+/** How many recent checks the little bar chart shows (12 hours at one an hour). */
 const BARS = 12
+/** The cron runs hourly; past this, it has probably stopped. */
+const OVERDUE_MS = 90 * 60 * 1000
 
 const seconds = (ms: number) => `${(ms / 1000).toFixed(ms < 10_000 ? 1 : 0)} s`
 
@@ -66,11 +68,11 @@ const LoadBars = ({ checks }: { checks: DemoCheck[] }) => {
 }
 
 /**
- * "Are the demos up?": the API pings every live link every 10 minutes (an
+ * "Are the demos up?": the API pings every live link every hour (an
  * external cron calls it) and this lists the result per project.
  */
 const DemoStatusList = ({ projects }: { projects: Project[] }) => {
-  const { demos, loading, error, checkNow } = useDemoStatus()
+  const { demos, loading, error, checkNow, fetchedAt } = useDemoStatus()
   const names = new Map(projects.map((p) => [p.id, adminLabel(p.translations)]))
 
   const lastChecks = demos.map((d) => d.history.at(-1)).filter((c): c is DemoCheck => !!c)
@@ -78,6 +80,10 @@ const DemoStatusList = ({ projects }: { projects: Project[] }) => {
     .map((c) => c.checked_at)
     .sort()
     .at(-1)
+  // Naive UTC from the API, like timeOf.
+  const overdue =
+    latest !== undefined &&
+    fetchedAt - new Date(latest.endsWith('Z') ? latest : `${latest}Z`).getTime() > OVERDUE_MS
   const slow = demos.find((d) => {
     const last = d.history.at(-1)
     return last?.ok && (last.response_ms ?? 0) > SLOW_MS
@@ -90,8 +96,10 @@ const DemoStatusList = ({ projects }: { projects: Project[] }) => {
           Are the demos up?
         </h2>
         <div className='flex flex-wrap items-center gap-3'>
-          <p className='text-sm text-muted-foreground'>
-            Checked every 10 minutes.{latest ? ` Last check ${timeOf(latest)}.` : ''}
+          <p className={`text-sm ${overdue ? 'text-amber-300' : 'text-muted-foreground'}`}>
+            {overdue && latest
+              ? `No check since ${timeOf(latest)}. Is the hourly cron job still running?`
+              : `Checked every hour.${latest ? ` Last check ${timeOf(latest)}.` : ''}`}
           </p>
           <button
             type='button'
@@ -167,9 +175,9 @@ const DemoStatusList = ({ projects }: { projects: Project[] }) => {
       {slow && (
         <p className='mt-4 rounded-xl border border-amber-300/35 bg-amber-300/6 px-4 py-3 text-sm text-foreground'>
           {names.get(slow.project_id) ?? 'A demo'} took{' '}
-          {seconds(slow.history.at(-1)?.response_ms ?? 0)} to open. Free Render servers fall asleep
-          after 15 minutes without visitors; the 10-minute check keeps them awake once it runs on
-          schedule.
+          {seconds(slow.history.at(-1)?.response_ms ?? 0)} to open. It was probably asleep: free
+          Render servers sleep after 15 minutes without visitors, and an hourly check doesn’t keep
+          them awake.
         </p>
       )}
     </section>
